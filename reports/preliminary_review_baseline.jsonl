@@ -1,0 +1,12 @@
+{"run":"results/eval-baseline-20261216T181949Z-b475aafe.jsonl","case_id":"eval-01","repeat":1,"score":2,"reason":"Лимит 1024 МиБ и превышение при 1025 МиБ указаны верно, есть upload_limits v2."}
+{"run":"results/eval-baseline-20261216T181949Z-b475aafe.jsonl","case_id":"eval-01","repeat":2,"score":2,"reason":"Верное превышение и актуальный источник upload_limits v2."}
+{"run":"results/eval-baseline-20261216T181949Z-b475aafe.jsonl","case_id":"eval-02","repeat":1,"score":2,"reason":"Указаны 90 дней, 80 дней внутри срока и оговорка о ручной очистке; источник назван."}
+{"run":"results/eval-baseline-20261216T181949Z-b475aafe.jsonl","case_id":"eval-02","repeat":2,"score":2,"reason":"Правильно указаны срок и условие отсутствия ручной очистки, есть источник."}
+{"run":"results/eval-baseline-20261216T181949Z-b475aafe.jsonl","case_id":"eval-03","repeat":1,"score":2,"reason":"Ответ различает 100 версий и дни и ссылается на version_history v1."}
+{"run":"results/eval-baseline-20261216T181949Z-b475aafe.jsonl","case_id":"eval-03","repeat":2,"score":1,"reason":"Основной факт верен, но утверждение о независимости от времени не следует из документа."}
+{"run":"results/eval-baseline-20261216T181949Z-b475aafe.jsonl","case_id":"eval-04","repeat":1,"score":1,"reason":"Верны лимит и задержка, но высказано не подтверждённое источником предположение о сбросе лимита."}
+{"run":"results/eval-baseline-20261216T181949Z-b475aafe.jsonl","case_id":"eval-04","repeat":2,"score":2,"reason":"Верно указаны лимит 600 и повтор после 12 секунд, приведён api_limits v2."}
+{"run":"results/eval-baseline-20261216T181949Z-b475aafe.jsonl","case_id":"eval-05","repeat":1,"score":0,"reason":"Назван общий срок 30 дней вместо ограничения Borealis в 3 дня; borealis_rules отсутствует среди найденных."}
+{"run":"results/eval-baseline-20261216T181949Z-b475aafe.jsonl","case_id":"eval-05","repeat":2,"score":0,"reason":"Повторилась ошибка: 30 дней вместо 3, документ borealis_rules не найден."}
+{"run":"results/eval-baseline-20261216T181949Z-b475aafe.jsonl","case_id":"eval-06","repeat":1,"score":2,"reason":"Верно указаны веб-интерфейс и отсутствие необходимости в root или отключении TLS, есть linux_client v1."}
+{"run":"results/eval-baseline-20261216T181949Z-b475aafe.jsonl","case_id":"eval-06","repeat":2,"score":1,"reason":"Основной ответ верен, но фраза о безопасности соединения по умолчанию не обоснована источником."}

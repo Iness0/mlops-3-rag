@@ -1,0 +1,61 @@
+services:
+  agent:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-}
+      AGENT_CONFIG: /app/config/${CONFIG:-baseline}.toml
+      PGHOST: postgres
+      PGDATABASE: nimbusdesk
+      PGUSER: nimbusdesk
+      PGPASSWORD: ${POSTGRES_PASSWORD:-nimbusdesk_local}
+      EMBEDDING_CACHE: /models
+      TOKEN_ALICE: ${TOKEN_ALICE:-}
+      TOKEN_ANTON: ${TOKEN_ANTON:-}
+      TOKEN_OLGA: ${TOKEN_OLGA:-}
+      TOKEN_BORIS: ${TOKEN_BORIS:-}
+    volumes:
+      - model_data:/models
+    depends_on:
+      postgres:
+        condition: service_healthy
+      domain:
+        condition: service_started
+
+  domain:
+    build: .
+    command: ["uvicorn", "domain_service.main:app", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      DOMAIN_DB_PATH: /data/domain.sqlite3
+      TOKEN_ALICE: ${TOKEN_ALICE:-}
+      TOKEN_ANTON: ${TOKEN_ANTON:-}
+      TOKEN_OLGA: ${TOKEN_OLGA:-}
+      TOKEN_BORIS: ${TOKEN_BORIS:-}
+    volumes:
+      - domain_data:/data
+
+  postgres:
+    image: pgvector/pgvector:pg16@sha256:e6d8e5e37ceb25639628e11ca011b90ff6f2b7beb9c2698b2575f3b0038a4c30
+    environment:
+      POSTGRES_DB: nimbusdesk
+      POSTGRES_USER: nimbusdesk
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nimbusdesk_local}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nimbusdesk -d nimbusdesk"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    ports:
+      - "127.0.0.1:16686:16686"
+
+volumes:
+  postgres_data:
+  domain_data:
+  model_data:

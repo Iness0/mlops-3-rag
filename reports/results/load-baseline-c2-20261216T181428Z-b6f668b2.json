@@ -1,0 +1,51 @@
+{
+  "config": "baseline",
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "index_version": "multilingual-minilm-384-chunk700-overlap100-v1",
+  "warmup": {
+    "case_id": "eval-01",
+    "user_id": "alice",
+    "ttft_ms": 5550.57,
+    "success": true,
+    "http_status": 200,
+    "duration_ms": 7700.46
+  },
+  "mixture": [
+    "eval-01",
+    "eval-02",
+    "eval-07",
+    "eval-09"
+  ],
+  "summary": {
+    "concurrency": 2,
+    "requests": 2,
+    "successes": 2,
+    "errors": 0,
+    "ttft_p50_ms": 4284.955,
+    "ttft_p95_ms": 6530.71,
+    "duration_p50_ms": 5695.165000000001,
+    "duration_p95_ms": 8644.04,
+    "elapsed_seconds": 8.645,
+    "requests_per_second": 0.2313592693482339,
+    "ttft_sample_size": 2,
+    "p95_note": "Small sample; p95 is uncertain."
+  },
+  "requests": [
+    {
+      "case_id": "eval-02",
+      "user_id": "alice",
+      "ttft_ms": 6530.71,
+      "success": true,
+      "http_status": 200,
+      "duration_ms": 8644.04
+    },
+    {
+      "case_id": "eval-07",
+      "user_id": "boris",
+      "ttft_ms": 2039.2,
+      "success": true,
+      "http_status": 200,
+      "duration_ms": 2746.29
+    }
+  ]
+}
