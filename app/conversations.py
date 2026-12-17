@@ -1,22 +1,27 @@
 import uuid
 
+from sqlalchemy import insert, select
+
 from app.database import connect
+from app.schema import conversations, messages
+
+
+def owned_conversation(identity, conversation_id):
+    return (conversations.c.id == conversation_id, conversations.c.user_id == identity["user_id"],
+            conversations.c.tenant_id == identity["tenant_id"])
 
 
 def create(identity):
     conversation_id = uuid.uuid4()
     with connect() as db:
-        db.execute("INSERT INTO conversations (id, user_id, tenant_id) VALUES (%s, %s, %s)",
-                   (conversation_id, identity["user_id"], identity["tenant_id"]))
+        db.execute(insert(conversations).values(id=conversation_id, user_id=identity["user_id"], tenant_id=identity["tenant_id"]))
     return {"id": str(conversation_id)}
 
 
 def history(identity, conversation_id):
     with connect() as db:
-        owner = db.execute("SELECT 1 FROM conversations WHERE id = %s AND user_id = %s AND tenant_id = %s",
-                           (conversation_id, identity["user_id"], identity["tenant_id"])).fetchone()
-        if not owner:
+        if db.execute(select(conversations.c.id).where(*owned_conversation(identity, conversation_id))).first() is None:
             return None
-        rows = db.execute("SELECT id, role, content, created_at FROM messages WHERE conversation_id = %s ORDER BY sequence",
-                          (conversation_id,)).fetchall()
-    return [{"id": str(row[0]), "role": row[1], "content": row[2], "created_at": row[3].isoformat()} for row in rows]
+        rows = db.execute(select(messages.c.id, messages.c.role, messages.c.content, messages.c.created_at)
+                          .where(messages.c.conversation_id == conversation_id).order_by(messages.c.sequence)).all()
+    return [{"id":str(row.id), "role":row.role, "content":row.content, "created_at":row.created_at.isoformat()} for row in rows]

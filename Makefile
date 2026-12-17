@@ -1,18 +1,21 @@
-.PHONY: up down test integration health seed clean eval load traces load-costs eval-costs release-check prepare-results rollback-demo
+.PHONY: up down test integration health seed clean eval load traces load-costs eval-costs release-check prepare-results rollback-demo judge fault-demo clean-smoke audit-tools
 
 COMPOSE := docker compose --project-name mlops-hw-3-base
 CONFIG ?= baseline
 CONCURRENCY ?= 4
+SCENARIO ?= retry
+HEALTH_ARGS ?=
+JUDGE_MODEL ?= nvidia/nemotron-3-ultra-550b-a55b:free
+JUDGE_ARGS ?= --reasoning --max-output-tokens 8192
 
 up:
-	CONFIG="$(CONFIG)" $(COMPOSE) up --build -d
+	CONFIG="$(CONFIG)" $(COMPOSE) up --build -d --wait --wait-timeout 120
 
 down:
 	$(COMPOSE) down
 
 health:
-	$(COMPOSE) exec -T postgres psql -U nimbusdesk -d nimbusdesk -v ON_ERROR_STOP=1 -Atc "SELECT 1 / (CASE WHEN EXISTS (SELECT 1 FROM pg_available_extensions WHERE name = 'vector') THEN 1 ELSE 0 END) AS pgvector_available"
-	$(COMPOSE) exec -T agent python -m app.health
+	$(COMPOSE) exec -T agent python -m app.health $(HEALTH_ARGS)
 
 seed:
 	$(COMPOSE) exec -T domain python -m domain_service.seed
@@ -31,24 +34,36 @@ load: prepare-results
 	$(COMPOSE) run --rm --no-deps -v "$(CURDIR)/reports:/reports" agent python -m app.load --config "$(CONFIG)" --concurrency "$(CONCURRENCY)"
 
 test:
-	uv run --locked python tools/validate_data.py
-	uv run --locked python -m unittest discover -s tests -v
+	python3 tools/validate_data.py
+	$(COMPOSE) run --rm --no-deps -v "$(CURDIR)/tests:/app/tests:ro" -v "$(CURDIR)/tools:/app/tools:ro" agent python -m pytest -q -m "not integration"
 	$(MAKE) integration
 
 integration:
-	sh tools/test_integration.sh
+	$(COMPOSE) run --rm --no-deps -v "$(CURDIR)/tests:/app/tests:ro" -v "$(CURDIR)/tools:/app/tools:ro" agent python -m pytest -q -m integration --run-integration
 
 traces:
-	uv run --locked python tools/export_traces.py
+	python3 tools/export_traces.py
 
 load-costs:
-	uv run --locked python tools/load_costs.py "$(RESULT)" "$(TRACES)"
+	python3 tools/load_costs.py "$(RESULT)" "$(TRACES)"
 
 eval-costs:
-	uv run --locked python tools/eval_costs.py "$(RESULT)" "$(TRACES)"
+	python3 tools/eval_costs.py "$(RESULT)" "$(TRACES)"
+
+judge:
+	$(COMPOSE) run --rm --no-deps -v "$(CURDIR)/tools:/app/tools:ro" -v "$(CURDIR)/reports:/app/reports" agent python -m tools.judge "$(RESULT)" --model "$(JUDGE_MODEL)" $(JUDGE_ARGS)
 
 release-check: test
-	uv run --locked python tools/release_check.py
+	python3 tools/release_check.py
 
 rollback-demo: prepare-results
-	$(COMPOSE) exec -T agent python - < tools/rollback_demo.py > reports/results/rollback-$$(date -u +%Y%m%dT%H%M%SZ).json
+	$(COMPOSE) run --rm --no-deps -v "$(CURDIR)/tools:/app/tools:ro" -e OPENROUTER_API_KEY= agent python -m tools.rollback_demo > reports/results/rollback-$$(date -u +%Y%m%dT%H%M%SZ).json
+
+fault-demo:
+	@$(COMPOSE) run --rm --no-deps -v "$(CURDIR)/tools:/app/tools:ro" -e OPENROUTER_API_KEY=test-only agent python -m tools.fault_trace_demo "$(SCENARIO)"
+
+clean-smoke:
+	python3 tools/check_clean_clone.py
+
+audit-tools:
+	$(COMPOSE) run --rm --no-deps -v "$(CURDIR)/tools:/app/tools:ro" -v "$(CURDIR)/reports:/app/reports" agent python -m tools.audit_tool_traces "$(RESULT)" "$(TRACES)"

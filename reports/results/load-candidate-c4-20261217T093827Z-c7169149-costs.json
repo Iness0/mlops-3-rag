@@ -1,0 +1,283 @@
+{
+  "load_result": "reports/results/load-candidate-c4-20261217T093827Z-c7169149.json",
+  "trace_export": "reports/traces/jaeger-20261217T094610Z.json",
+  "summary": {
+    "requests": 30,
+    "complete_costs": true,
+    "reported_total_usd": 0,
+    "cost_per_success_usd": 0.0,
+    "missing_or_partial": 0
+  },
+  "requests": [
+    {
+      "request_id": "095a35a9-e469-44a4-a5df-5b78a26109f2",
+      "status": "complete",
+      "model_calls": 3,
+      "provider_requests": 3,
+      "prompt_tokens": 5294,
+      "completion_tokens": 606,
+      "cost_usd": 0
+    },
+    {
+      "request_id": "78505531-c515-4391-8ff8-629a9b44d296",
+      "status": "complete",
+      "model_calls": 2,
+      "provider_requests": 2,
+      "prompt_tokens": 3125,
+      "completion_tokens": 216,
+      "cost_usd": 0
+    },
+    {
+      "request_id": "5c3cb457-9aba-4244-91a4-0550f5ea6123",
+      "status": "complete",
+      "model_calls": 1,
+      "provider_requests": 1,
+      "prompt_tokens": 1517,
+      "completion_tokens": 47,
+      "cost_usd": 0
+    },
+    {
+      "request_id": "d7204bec-c365-4667-bb32-d5ad6acd8fba",
+      "status": "complete",
+      "model_calls": 2,
+      "provider_requests": 2,
+      "prompt_tokens": 3654,
+      "completion_tokens": 537,
+      "cost_usd": 0
+    },
+    {
+      "request_id": "11a162ba-ef34-4eed-bcc8-49a0b86bfc94",
+      "status": "complete",
+      "model_calls": 2,
+      "provider_requests": 2,
+      "prompt_tokens": 3636,
+      "completion_tokens": 396,
+      "cost_usd": 0
+    },
+    {
+      "request_id": "1a1487c7-c885-4a25-8865-e3c562a35b7c",
+      "status": "complete",
+      "model_calls": 2,
+      "provider_requests": 2,
+      "prompt_tokens": 3125,
+      "completion_tokens": 92,
+      "cost_usd": 0
+    },
+    {
+      "request_id": "fff261df-c72f-4a2a-b83d-23fe82311905",
+      "status": "complete",
+      "model_calls": 1,
+      "provider_requests": 1,
+      "prompt_tokens": 1517,
+      "completion_tokens": 47,
+      "cost_usd": 0
+    },
+    {
+      "request_id": "e8a14c2d-eb69-4b6b-b277-aac032cd3e4d",
+      "status": "complete",
+      "model_calls": 2,
+      "provider_requests": 2,
+      "prompt_tokens": 3654,
+      "completion_tokens": 609,
+      "cost_usd": 0
+    },
+    {
+      "request_id": "54bac83f-b372-4521-a4d5-75cb2c71fa35",
+      "status": "complete",
+      "model_calls": 2,
+      "provider_requests": 2,
+      "prompt_tokens": 3636,
+      "completion_tokens": 358,
+      "cost_usd": 0
+    },
+    {
+      "request_id": "ce3e17c8-b046-4fe7-90c8-1ac39a75eda6",
+      "status": "complete",
+      "model_calls": 2,
+      "provider_requests": 2,
+      "prompt_tokens": 3125,
+      "completion_tokens": 147,
+      "cost_usd": 0
+    },
+    {
+      "request_id": "68d289c0-8e12-4d7a-b93a-31442ae90275",
+      "status": "complete",
+      "model_calls": 1,
+      "provider_requests": 1,
+      "prompt_tokens": 1517,
+      "completion_tokens": 47,
+      "cost_usd": 0
+    },
+    {
+      "request_id": "ccc647b8-eb84-4b0a-a167-c63660db0dcd",
+      "status": "complete",
+      "model_calls": 2,
+      "provider_requests": 2,
+      "prompt_tokens": 3654,
+      "completion_tokens": 534,
+      "cost_usd": 0
+    },
+    {
+      "request_id": "1399a56b-df0a-416b-ad62-618ef4972b7b",
+      "status": "complete",
+      "model_calls": 2,
+      "provider_requests": 2,
+      "prompt_tokens": 3636,
+      "completion_tokens": 461,
+      "cost_usd": 0
+    },
+    {
+      "request_id": "f22460ed-011f-48bf-9536-0168027a8fdf",
+      "status": "complete",
+      "model_calls": 2,
+      "provider_requests": 2,
+      "prompt_tokens": 3125,
+      "completion_tokens": 153,
+      "cost_usd": 0
+    },
+    {
+      "request_id": "1ca6ddfa-5896-4bd0-84b1-5e4bb5d88d08",
+      "status": "complete",
+      "model_calls": 1,
+      "provider_requests": 1,
+      "prompt_tokens": 1517,
+      "completion_tokens": 47,
+      "cost_usd": 0
+    },
+    {
+      "request_id": "a36f3df8-a871-4e2b-a675-3b417a1cf4ed",
+      "status": "complete",
+      "model_calls": 2,
+      "provider_requests": 2,
+      "prompt_tokens": 3654,
+      "completion_tokens": 484,
+      "cost_usd": 0
+    },
+    {
+      "request_id": "d60c7214-5b8a-412c-b672-7db06215683a",
+      "status": "complete",
+      "model_calls": 2,
+      "provider_requests": 2,
+      "prompt_tokens": 3636,
+      "completion_tokens": 393,
+      "cost_usd": 0
+    },
+    {
+      "request_id": "7d8c2f35-cefb-4c9e-915b-9a0e1ca1fd86",
+      "status": "complete",
+      "model_calls": 2,
+      "provider_requests": 2,
+      "prompt_tokens": 3125,
+      "completion_tokens": 153,
+      "cost_usd": 0
+    },
+    {
+      "request_id": "7c6d15fb-215c-4446-9738-2af2ea5f634c",
+      "status": "complete",
+      "model_calls": 1,
+      "provider_requests": 1,
+      "prompt_tokens": 1517,
+      "completion_tokens": 47,
+      "cost_usd": 0
+    },
+    {
+      "request_id": "4e084639-c66d-4304-98d0-db04b459af60",
+      "status": "complete",
+      "model_calls": 2,
+      "provider_requests": 2,
+      "prompt_tokens": 3655,
+      "completion_tokens": 602,
+      "cost_usd": 0
+    },
+    {
+      "request_id": "3da0059b-58cd-4a73-b356-d4853e952618",
+      "status": "complete",
+      "model_calls": 2,
+      "provider_requests": 2,
+      "prompt_tokens": 3604,
+      "completion_tokens": 435,
+      "cost_usd": 0
+    },
+    {
+      "request_id": "2095fdf7-bcf9-48d0-a706-6d3f39cf5d9c",
+      "status": "complete",
+      "model_calls": 2,
+      "provider_requests": 2,
+      "prompt_tokens": 3125,
+      "completion_tokens": 148,
+      "cost_usd": 0
+    },
+    {
+      "request_id": "eee63ace-8ba3-43aa-9cc2-2d317640aa5d",
+      "status": "complete",
+      "model_calls": 1,
+      "provider_requests": 1,
+      "prompt_tokens": 1517,
+      "completion_tokens": 47,
+      "cost_usd": 0
+    },
+    {
+      "request_id": "005af5a0-a91e-4d0b-9509-23ac9bcbeb15",
+      "status": "complete",
+      "model_calls": 2,
+      "provider_requests": 2,
+      "prompt_tokens": 3655,
+      "completion_tokens": 574,
+      "cost_usd": 0
+    },
+    {
+      "request_id": "b277b031-2b3a-4253-b751-bdcec895b500",
+      "status": "complete",
+      "model_calls": 2,
+      "provider_requests": 2,
+      "prompt_tokens": 3610,
+      "completion_tokens": 404,
+      "cost_usd": 0
+    },
+    {
+      "request_id": "90e990a5-9df0-49b0-a135-f8149af87484",
+      "status": "complete",
+      "model_calls": 2,
+      "provider_requests": 2,
+      "prompt_tokens": 3125,
+      "completion_tokens": 148,
+      "cost_usd": 0
+    },
+    {
+      "request_id": "fc46e5f1-4bf4-4dd8-9317-2f900a41ade6",
+      "status": "complete",
+      "model_calls": 1,
+      "provider_requests": 1,
+      "prompt_tokens": 1517,
+      "completion_tokens": 47,
+      "cost_usd": 0
+    },
+    {
+      "request_id": "52dabde3-1d5a-4c64-bc96-56feec7fbcbe",
+      "status": "complete",
+      "model_calls": 2,
+      "provider_requests": 2,
+      "prompt_tokens": 3654,
+      "completion_tokens": 568,
+      "cost_usd": 0
+    },
+    {
+      "request_id": "305b9966-67a3-4428-8495-ce3b40af588b",
+      "status": "complete",
+      "model_calls": 2,
+      "provider_requests": 2,
+      "prompt_tokens": 3612,
+      "completion_tokens": 304,
+      "cost_usd": 0
+    },
+    {
+      "request_id": "76e89d27-10c8-4eb0-a140-22e2abc4d70b",
+      "status": "complete",
+      "model_calls": 2,
+      "provider_requests": 2,
+      "prompt_tokens": 3125,
+      "completion_tokens": 155,
+      "cost_usd": 0
+    }
+  ]
+}

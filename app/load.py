@@ -1,19 +1,22 @@
 import argparse
+import hashlib
 import json
 import math
 import os
 import statistics
 import tempfile
 import time
+import tomllib
 import uuid
+import httpx
+
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
-import httpx
-
-from app.evaluation import create_database, db_name, drop_database, port, start_server, stop
+from app.evaluation import create_database, db_name, drop_database, port, start_server, stop, source_hash
 from app.knowledge import INDEX_VERSION, MODEL, embedder, seed
+from app.settings import asset_hashes
 
 
 def percentile(values, percentile_value):
@@ -113,7 +116,10 @@ def main():
             output.mkdir(parents=True, exist_ok=True)
             stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
             target = output / f"load-{args.config}-c{args.concurrency}-{stamp}-{uuid.uuid4().hex[:8]}.json"
-            target.write_text(json.dumps({"config": args.config, "embedding_model": MODEL,
+            target.write_text(json.dumps({**asset_hashes(tomllib.loads(Path(f"/app/config/{args.config}.toml").read_text())), "config": args.config, "embedding_model": MODEL,
+                                          "app_sha256": source_hash(Path("/app")),
+                                          "config_sha256": hashlib.sha256(Path(f"/app/config/{args.config}.toml").read_bytes()).hexdigest(),
+                                          "model_override": os.getenv("OPENROUTER_MODEL") or None,
                                           "index_version": INDEX_VERSION, "warmup": warmup,
                                           "mixture": [case["case_id"] for case in cases],
                                           "summary": summary, "requests": results}, ensure_ascii=False, indent=2),

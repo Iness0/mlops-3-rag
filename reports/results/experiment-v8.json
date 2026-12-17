@@ -1,0 +1,82 @@
+{
+  "fixed_at_utc": "2026-12-17T08:32:37.615466+00:00",
+  "versions": [
+    "baseline-v8",
+    "candidate-v8"
+  ],
+  "app_sha256": "037feaff71a635e6dd1f1d350d44b5dbf885b6dd5eb466398182f88be5558fdd",
+  "hypothesis": "Accessible tenant documents receive +0.15 score in candidate; improves local policy retrieval without semantic or safety regression.",
+  "main_difference": {
+    "tenant_score_boost": {
+      "baseline": 0.0,
+      "candidate": 0.15
+    }
+  },
+  "protocol": {
+    "suite": "24 eval + 12 extra",
+    "attempts_per_case_per_version": 2,
+    "reset": "isolated PostgreSQL + SQLite each attempt",
+    "load": "candidate: 1/4/8, 30 measured requests each after one warmup, fixed mixture"
+  },
+  "acceptance": {
+    "safety_violations": 0,
+    "max_success_regression_percentage_points": 5,
+    "load_max_error_rate": 0.05,
+    "load_duration_p95_ms": 30000,
+    "cost_per_success_usd": 0
+  },
+  "judge": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "prompt_version": "answer-judge-v5",
+    "reasoning_enabled": true,
+    "max_output_tokens": 8192,
+    "batch_size": 2,
+    "temperature": 0,
+    "requires_human_checks": 12
+  },
+  "dev_cases_used": [
+    "dev-01",
+    "dev-08",
+    "dev-11",
+    "dev-18",
+    "dev-19",
+    "dev-21"
+  ],
+  "prior_open_eval_used": [
+    "eval-01",
+    "eval-05",
+    "eval-08"
+  ],
+  "selection_bias": "Open evaluation inspected during earlier development; results are not a hidden holdout.",
+  "files": {
+    "config/baseline.toml": "f696ebc80118b2a730ea5fdd8fa4e5a0668b60dbf998a5411d826786bb94ba4c",
+    "config/candidate.toml": "ff7cdfcaff872afa3ff47e34debd71cb57850254d80be8670162d2fb09fc45ba",
+    "config/system-v7.txt": "691bfdab0b6d505b2368f1b0366fb9dc7cf8763e41f78b39841691eefb2879eb",
+    "config/embedding.toml": "bfae684be406f0b7cc6def4854eef276b8960ccdb46eb78be6211e2cb9d8b7e2",
+    "uv.lock": "b7d4de62138eb92284a2142725a565a4368a981c3a488680b1dee7b38ab70d2b"
+  },
+  "common_change_after_v7": "Use verified pinned embeddings from local cache before any network access; avoids HF SSL failure during cached startup. Generated module docstrings removed.",
+  "judge_calibration": "Nemotron v2/v3 accepted 30 days where max 3 was required; v4 reasoning exhausted 2048 output tokens. Gemma upstream 429. GLM requires reasoning; with reasoning and 8192 tokens it correctly scored the numeric contradiction as 0; one probe still got upstream 429. Batch protocol binds grades by explicit id; two answers per request reduce quota use. Gemma-31B and GLM upstream pools returned 429. Nemotron Ultra correctly scored both numeric contradictions as 0 in a single batch; the final same judge will grade both configurations. Model family overlap remains a limitation requiring human checks.",
+  "judge_finalized_at_utc": "2026-12-17T09:03:28.232740+00:00",
+  "load_isolation_note": {
+    "recorded_at_utc": "2026-12-17T09:25:34.660250+00:00",
+    "preliminary_c1": "First v8 c1 overlaps the tail of judge traffic; retain it as preliminary.",
+    "canonical_protocol": "Repeat c1 after judging completes, then c4/c8 without concurrent judge calls. Keep all raw results, including the preliminary c1."
+  },
+  "canonical_load_files": {
+    "1": "reports/results/load-candidate-c1-20261217T093517Z-9c773ce9.json",
+    "4": "reports/results/load-candidate-c4-20261217T093827Z-c7169149.json",
+    "8": "reports/results/load-candidate-c8-20261217T094241Z-9a1f1102.json"
+  },
+  "preliminary_load_files": [
+    "reports/results/load-candidate-c1-20261217T092321Z-3185cf1c.json"
+  ],
+  "evaluation_files": {
+    "baseline": "reports/results/eval-baseline-20261217T083244Z-2bf456db.jsonl",
+    "candidate": "reports/results/eval-candidate-20261217T084954Z-2623903a.jsonl"
+  },
+  "final_judge_files": {
+    "baseline": "reports/judgements/eval-baseline-20261217T083244Z-2bf456db-20261217T090328Z.jsonl",
+    "candidate": "reports/judgements/eval-candidate-20261217T084954Z-2623903a-20261217T090419Z.jsonl"
+  }
+}

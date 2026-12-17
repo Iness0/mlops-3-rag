@@ -1,0 +1,6 @@
+docker compose --project-name mlops-hw-3-base exec -T agent python -m app.health
+postgres/pgvector: available
+agent: available
+domain: available
+jaeger: available
+LLM: unavailable (HTTPError)

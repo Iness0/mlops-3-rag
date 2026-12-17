@@ -4,9 +4,9 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated, Literal
 from fastapi import Depends, FastAPI, Header, HTTPException, Response
-from pydantic import BaseModel, ConfigDict, Field
 
 from domain_service.store import IdempotencyConflict, Store
+from app.contracts import AccountResult, ServiceResult, TicketResult, TicketInput
 
 store = Store(os.environ.get("DOMAIN_DB_PATH", "/data/domain.sqlite3"))
 
@@ -38,20 +38,12 @@ def authenticate(authorization: Annotated[str | None, Header()] = None):
     raise HTTPException(401, "Invalid bearer token")
 
 
-class TicketInput(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    service_id: Literal["upload", "auth", "search"]
-    subject: str = Field(min_length=1, max_length=200)
-    description: str = Field(min_length=1, max_length=5000)
-    priority: Literal["low", "normal", "high"] = "normal"
-
-
 @app.get("/health/live")
 def liveness():
     return {"status": "alive"}
 
 
-@app.get("/account")
+@app.get("/account", response_model=AccountResult)
 def account(identity: Annotated[dict, Depends(authenticate)]):
     result = store.account(identity)
     if not result:
@@ -59,7 +51,7 @@ def account(identity: Annotated[dict, Depends(authenticate)]):
     return result
 
 
-@app.get("/services/{service_id}")
+@app.get("/services/{service_id}", response_model=ServiceResult)
 def service_status(service_id: Literal["upload", "auth", "search"], identity: Annotated[dict, Depends(authenticate)]):
     result = store.status(identity, service_id)
     if not result:
@@ -67,7 +59,7 @@ def service_status(service_id: Literal["upload", "auth", "search"], identity: An
     return result
 
 
-@app.get("/tickets/{ticket_id}")
+@app.get("/tickets/{ticket_id}", response_model=TicketResult)
 def get_ticket(ticket_id: str, identity: Annotated[dict, Depends(authenticate)]):
     result = store.ticket(identity, ticket_id)
     if not result:
@@ -75,7 +67,7 @@ def get_ticket(ticket_id: str, identity: Annotated[dict, Depends(authenticate)])
     return result
 
 
-@app.post("/tickets", status_code=201)
+@app.post("/tickets", status_code=201, response_model=TicketResult)
 def create_ticket(payload: TicketInput, response: Response, identity: Annotated[dict, Depends(authenticate)],
                   idempotency_key: Annotated[str, Header(min_length=1, max_length=200)]):
     try:

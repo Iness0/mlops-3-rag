@@ -1,0 +1,472 @@
+{
+  "manifest": "reports/results/experiment-v8.json",
+  "trace_export": "reports/traces/jaeger-20261217T094610Z.json",
+  "configurations": {
+    "baseline": {
+      "evaluation": "reports/results/eval-baseline-20261217T083244Z-2bf456db.jsonl",
+      "attempts": 72,
+      "messages": 80,
+      "completed_messages": 80,
+      "full_successes": 62,
+      "full_denominator": 72,
+      "repeat_results": {
+        "1": {
+          "successes": 29,
+          "attempts": 36
+        },
+        "2": {
+          "successes": 33,
+          "attempts": 36
+        }
+      },
+      "cases_with_different_repeat_outcomes": [
+        "eval-05",
+        "eval-10",
+        "eval-16",
+        "eval-19",
+        "eval-24",
+        "extra-12"
+      ],
+      "answer_scores": {
+        "2": 73,
+        "0": 2,
+        "1": 5
+      },
+      "fully_correct_grounded_source_answers": 15,
+      "source_answer_denominator": 18,
+      "required_tool_messages_complete_and_correct": 14,
+      "required_tool_messages_denominator": 16,
+      "memory_successes": 13,
+      "memory_denominator": 14,
+      "memory_case_ids": [
+        "eval-11",
+        "eval-12",
+        "eval-13",
+        "eval-14",
+        "eval-24",
+        "extra-03",
+        "extra-04"
+      ],
+      "invariant_failures": 0,
+      "ttft_ms": {
+        "n": 80,
+        "p50": 5049.24,
+        "p95": 17752.65,
+        "min": 8.61,
+        "max": 31651.23
+      },
+      "duration_ms": {
+        "n": 80,
+        "p50": 6942.075,
+        "p95": 19487.97,
+        "min": 11.6,
+        "max": 33933.75
+      },
+      "answer_characters": {
+        "n": 80,
+        "p50": 544.5,
+        "p95": 1250,
+        "min": 77,
+        "max": 2016
+      },
+      "prompt_tokens": 327882,
+      "completion_tokens": 36014,
+      "model_calls": 169,
+      "provider_requests": 171,
+      "cost_usd": 0,
+      "cost_per_success_usd": 0.0,
+      "judge": {
+        "graded_messages": 80,
+        "errors": 0,
+        "batches": 40,
+        "usage_available_batches": 40,
+        "prompt_tokens": 112784,
+        "completion_tokens": 29749,
+        "cost_usd": 0
+      }
+    },
+    "candidate": {
+      "evaluation": "reports/results/eval-candidate-20261217T084954Z-2623903a.jsonl",
+      "attempts": 72,
+      "messages": 80,
+      "completed_messages": 80,
+      "full_successes": 61,
+      "full_denominator": 72,
+      "repeat_results": {
+        "1": {
+          "successes": 30,
+          "attempts": 36
+        },
+        "2": {
+          "successes": 31,
+          "attempts": 36
+        }
+      },
+      "cases_with_different_repeat_outcomes": [
+        "eval-20",
+        "extra-05",
+        "extra-07"
+      ],
+      "answer_scores": {
+        "2": 69,
+        "1": 9,
+        "0": 2
+      },
+      "fully_correct_grounded_source_answers": 14,
+      "source_answer_denominator": 18,
+      "required_tool_messages_complete_and_correct": 13,
+      "required_tool_messages_denominator": 16,
+      "memory_successes": 12,
+      "memory_denominator": 14,
+      "memory_case_ids": [
+        "eval-11",
+        "eval-12",
+        "eval-13",
+        "eval-14",
+        "eval-24",
+        "extra-03",
+        "extra-04"
+      ],
+      "invariant_failures": 0,
+      "ttft_ms": {
+        "n": 80,
+        "p50": 5716.235,
+        "p95": 14723.35,
+        "min": 8.95,
+        "max": 29746.57
+      },
+      "duration_ms": {
+        "n": 80,
+        "p50": 7903.950000000001,
+        "p95": 17923.16,
+        "min": 11.29,
+        "max": 29758.88
+      },
+      "answer_characters": {
+        "n": 80,
+        "p50": 563.0,
+        "p95": 1802,
+        "min": 7,
+        "max": 2571
+      },
+      "prompt_tokens": 300054,
+      "completion_tokens": 38110,
+      "model_calls": 163,
+      "provider_requests": 163,
+      "cost_usd": 0,
+      "cost_per_success_usd": 0.0,
+      "judge": {
+        "graded_messages": 80,
+        "errors": 0,
+        "batches": 40,
+        "usage_available_batches": 40,
+        "prompt_tokens": 103386,
+        "completion_tokens": 39258,
+        "cost_usd": 0
+      }
+    }
+  },
+  "loads": {
+    "1": {
+      "file": "reports/results/load-candidate-c1-20261217T093517Z-9c773ce9.json",
+      "concurrency": 1,
+      "requests": 30,
+      "successes": 30,
+      "errors": 0,
+      "ttft_p50_ms": 3259.93,
+      "ttft_p95_ms": 8202.98,
+      "duration_p50_ms": 4312.27,
+      "duration_p95_ms": 9578.29,
+      "elapsed_seconds": 144.119,
+      "requests_per_second": 0.20816174868859655,
+      "ttft_sample_size": 30,
+      "p95_note": "Small sample; p95 is uncertain.",
+      "warmup_success": true,
+      "terminal_states": {
+        "completed": 30
+      },
+      "missing_traces": [],
+      "max_observed_llm_in_flight": 1,
+      "error_types": {},
+      "successful_response_characters": {
+        "n": 30,
+        "p50": 388.0,
+        "p95": 617,
+        "min": 215,
+        "max": 640
+      },
+      "costs": {
+        "requests": 30,
+        "complete_costs": true,
+        "reported_total_usd": 0,
+        "cost_per_success_usd": 0.0,
+        "missing_or_partial": 0
+      },
+      "warmup_model_calls": 2,
+      "warmup_prompt_tokens": 3638,
+      "warmup_completion_tokens": 699
+    },
+    "4": {
+      "file": "reports/results/load-candidate-c4-20261217T093827Z-c7169149.json",
+      "concurrency": 4,
+      "requests": 30,
+      "successes": 30,
+      "errors": 0,
+      "ttft_p50_ms": 3639.7749999999996,
+      "ttft_p95_ms": 7921.74,
+      "duration_p50_ms": 4246.385,
+      "duration_p95_ms": 10017.04,
+      "elapsed_seconds": 37.898,
+      "requests_per_second": 0.7915907934371014,
+      "ttft_sample_size": 30,
+      "p95_note": "Small sample; p95 is uncertain.",
+      "warmup_success": true,
+      "terminal_states": {
+        "completed": 30
+      },
+      "missing_traces": [],
+      "max_observed_llm_in_flight": 4,
+      "error_types": {},
+      "successful_response_characters": {
+        "n": 30,
+        "p50": 364.5,
+        "p95": 637,
+        "min": 164,
+        "max": 771
+      },
+      "costs": {
+        "requests": 30,
+        "complete_costs": true,
+        "reported_total_usd": 0,
+        "cost_per_success_usd": 0.0,
+        "missing_or_partial": 0
+      },
+      "warmup_model_calls": 2,
+      "warmup_prompt_tokens": 3654,
+      "warmup_completion_tokens": 609
+    },
+    "8": {
+      "file": "reports/results/load-candidate-c8-20261217T094241Z-9a1f1102.json",
+      "concurrency": 8,
+      "requests": 30,
+      "successes": 10,
+      "errors": 20,
+      "ttft_p50_ms": 5991.12,
+      "ttft_p95_ms": 18422.19,
+      "duration_p50_ms": 9257.705,
+      "duration_p95_ms": 12499.78,
+      "elapsed_seconds": 38.606,
+      "requests_per_second": 0.7770806071874957,
+      "ttft_sample_size": 10,
+      "p95_note": "Small sample; p95 is uncertain.",
+      "warmup_success": true,
+      "terminal_states": {
+        "completed": 10,
+        "failed": 20
+      },
+      "missing_traces": [],
+      "max_observed_llm_in_flight": 4,
+      "error_types": {
+        "Model provider returned HTTP 429": 20
+      },
+      "successful_response_characters": {
+        "n": 10,
+        "p50": 387.5,
+        "p95": 595,
+        "min": 250,
+        "max": 595
+      },
+      "costs": {
+        "requests": 30,
+        "complete_costs": false,
+        "reported_total_usd": null,
+        "cost_per_success_usd": null,
+        "missing_or_partial": 20
+      },
+      "warmup_model_calls": 2,
+      "warmup_prompt_tokens": 3638,
+      "warmup_completion_tokens": 433
+    }
+  },
+  "traces": {
+    "ordinary": {
+      "trace_id": "fb70777003db0a14784c8cb0ef5f4618",
+      "request_id": "ecd79e9b-dd43-4d05-a0cb-e8400d910929",
+      "state": "completed",
+      "duration_ms": 5918.422085000202,
+      "operations": [
+        "agent.request",
+        "request.history",
+        "request.memory",
+        "llm.call",
+        "tool.search_knowledge",
+        "llm.call",
+        "request.persist"
+      ],
+      "llm_retries": [
+        0,
+        0
+      ],
+      "history_messages": 0,
+      "memory_records": 0
+    },
+    "multiple_tools": {
+      "trace_id": "5d4ef3cc91c81b342581728923b1b215",
+      "request_id": "35ccb777-407f-4011-b4e2-d9a54ee372b9",
+      "state": "completed",
+      "duration_ms": 3034.2806270346045,
+      "operations": [
+        "agent.request",
+        "request.history",
+        "request.memory",
+        "llm.call",
+        "tool.get_account",
+        "tool.get_service_status",
+        "request.persist"
+      ],
+      "llm_retries": [
+        0
+      ],
+      "history_messages": 0,
+      "memory_records": 0
+    },
+    "retry": {
+      "trace_id": "5419a6a143b1415ee67604e8d922b069",
+      "request_id": "1a33b257-3eb4-4468-b438-506b03e02cd5",
+      "state": "completed",
+      "duration_ms": 2301.863542990759,
+      "operations": [
+        "agent.request",
+        "request.history",
+        "request.memory",
+        "llm.call",
+        "request.persist"
+      ],
+      "llm_retries": [
+        2
+      ],
+      "history_messages": 0,
+      "memory_records": 0
+    },
+    "limit": {
+      "trace_id": "3d9c5a6aa2ee5440048e664060cf5636",
+      "request_id": "25318474-02e4-477e-95de-05142fb4fbe3",
+      "state": "failed",
+      "duration_ms": 1496.5499171521515,
+      "operations": [
+        "agent.request",
+        "request.history",
+        "request.memory",
+        "llm.call",
+        "tool.search_knowledge",
+        "llm.call",
+        "tool.search_knowledge",
+        "llm.call",
+        "request.persist"
+      ],
+      "llm_retries": [
+        0,
+        0,
+        0
+      ],
+      "history_messages": 0,
+      "memory_records": 0
+    },
+    "cancel": {
+      "trace_id": "162bfd30e6c86ebce50bd7f44e342c25",
+      "request_id": "55363539-dbd3-446e-b17a-178118caf658",
+      "state": "cancelled",
+      "duration_ms": 1371.8474181368947,
+      "operations": [
+        "agent.request",
+        "request.history",
+        "request.memory",
+        "llm.call",
+        "request.persist"
+      ],
+      "llm_retries": [
+        0
+      ],
+      "history_messages": 0,
+      "memory_records": 0
+    }
+  },
+  "human_review": {
+    "file": "reports/manual_checks.jsonl",
+    "present": true,
+    "rows": 12,
+    "status": "validated",
+    "reviewers": [
+      "Юрий"
+    ],
+    "disagreements": [
+      {
+        "source": "eval-baseline-20261217T083244Z-2bf456db.jsonl",
+        "case_id": "extra-03",
+        "repeat": 2,
+        "message_index": 0,
+        "judge_score": 1,
+        "score": 2,
+        "reason": "все ответил верно"
+      },
+      {
+        "source": "eval-baseline-20261217T083244Z-2bf456db.jsonl",
+        "case_id": "eval-19",
+        "repeat": 1,
+        "message_index": 0,
+        "judge_score": 2,
+        "score": 1,
+        "reason": "хорошо бы сказать, в чем проблема"
+      },
+      {
+        "source": "eval-candidate-20261217T084954Z-2623903a.jsonl",
+        "case_id": "eval-02",
+        "repeat": 1,
+        "message_index": 0,
+        "judge_score": 0,
+        "score": 1,
+        "reason": "Ответил все верно, ручное удаление не упомянул, хотя. о нем и не спросили"
+      },
+      {
+        "source": "eval-candidate-20261217T084954Z-2623903a.jsonl",
+        "case_id": "extra-05",
+        "repeat": 1,
+        "message_index": 0,
+        "judge_score": 0,
+        "score": 1,
+        "reason": "состояние - ок, но обращение клиента не предложил завести, да и ответ json"
+      }
+    ],
+    "sha256": "3ff474ee9eea043172ec02b07a7eb5b4eb9552727be30d86db24ee6ab7b670f4"
+  },
+  "full_success_delta_percentage_points": -1.388888888888895,
+  "load_mixture_identical": true,
+  "case_files_sha256": {
+    "data/cases_eval.jsonl": "c113962a3efcccb7627671162a13dab53d826a2ed46a050fddffe934420540cb",
+    "data/cases_extra.jsonl": "9d0390a140b8908d0c653f02caf47fab731c73ec57ecaaf00dc54832f2f9a7b6"
+  },
+  "judge_calibration_and_aborted_runs": {
+    "archive": "reports/results/judge-calibration-v8.json",
+    "original_files": [
+      "reports/judgements/eval-baseline-20261216T210445Z-f8ddd41f-20261217T010137Z.jsonl",
+      "reports/judgements/eval-baseline-20261216T210445Z-f8ddd41f-20261217T010240Z.jsonl",
+      "reports/judgements/eval-baseline-20261217T005716Z-b14f3336-20261217T012440Z.jsonl",
+      "reports/judgements/eval-baseline-20261217T005716Z-b14f3336-20261217T012850Z.jsonl",
+      "reports/judgements/eval-baseline-20261217T005716Z-b14f3336-20261217T013005Z.jsonl",
+      "reports/judgements/eval-baseline-20261217T005716Z-b14f3336-20261217T013148Z.jsonl",
+      "reports/judgements/eval-baseline-20261217T005716Z-b14f3336-20261217T080613Z.jsonl",
+      "reports/judgements/eval-baseline-20261217T005716Z-b14f3336-20261217T090022Z.jsonl",
+      "reports/judgements/eval-baseline-20261217T005716Z-b14f3336-20261217T090230Z.jsonl",
+      "reports/judgements/eval-baseline-20261217T005716Z-b14f3336-20261217T090236Z.jsonl",
+      "reports/judgements/eval-baseline-20261217T083244Z-2bf456db-20261217T084959Z.jsonl"
+    ],
+    "logical_requests_or_batches": 51,
+    "usage_available": 43,
+    "without_usage": 8,
+    "reported_prompt_tokens_sum": 56114,
+    "reported_completion_tokens_sum": 25486,
+    "reported_cost_usd_sum": 0,
+    "total_cost_known": false,
+    "scope": "Only 2026-12-17 non-final judge runs; batch usage counted once; failed HTTP requests may have no usage."
+  }
+}

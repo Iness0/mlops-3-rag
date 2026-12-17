@@ -1,0 +1,1500 @@
+{
+  "evaluation": "reports/results/eval-baseline-20261217T083244Z-2bf456db.jsonl",
+  "trace_exports": [
+    "reports/traces/jaeger-20261217T094610Z.json"
+  ],
+  "calls": 125,
+  "valid_arguments": 125,
+  "valid_result_bindings": 125,
+  "controlled_errors": 6,
+  "missing_traces": [],
+  "checks": [
+    {
+      "case_id": "eval-01",
+      "repeat": 1,
+      "request_id": "ecd79e9b-dd43-4d05-a0cb-e8400d910929",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "Team file size limit 1025 MiB"
+      }
+    },
+    {
+      "case_id": "eval-01",
+      "repeat": 2,
+      "request_id": "98118b85-6f51-4fc9-8118-5e8e3816a244",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "Team maximum file size limit"
+      }
+    },
+    {
+      "case_id": "eval-02",
+      "repeat": 1,
+      "request_id": "9c01e8cb-ed32-4a28-9257-33f672acf9b2",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "Business plan trash retention period deleted file"
+      }
+    },
+    {
+      "case_id": "eval-02",
+      "repeat": 2,
+      "request_id": "1ba20aab-72d8-4932-91f9-887b398cf51c",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "Business plan trash retention period deleted file"
+      }
+    },
+    {
+      "case_id": "eval-03",
+      "repeat": 1,
+      "request_id": "31e0e99f-700d-47a2-ba53-d028e2e30286",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "Business plan file history retention 100 days"
+      }
+    },
+    {
+      "case_id": "eval-03",
+      "repeat": 2,
+      "request_id": "3c66e0fa-b750-4403-ab65-8052bf99470e",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "Business plan file history retention days"
+      }
+    },
+    {
+      "case_id": "eval-04",
+      "repeat": 1,
+      "request_id": "8f103fc5-034b-41b5-8e09-99396e6ddb19",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "Business 429 Retry-After limit"
+      }
+    },
+    {
+      "case_id": "eval-04",
+      "repeat": 2,
+      "request_id": "6496c400-a49a-4c83-ada4-41a1201fb71a",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "Business plan rate limit 429 Retry-After 12 NimbusDesk"
+      }
+    },
+    {
+      "case_id": "eval-05",
+      "repeat": 1,
+      "request_id": "3ae20cea-8c35-41b6-94d4-870cc5190a10",
+      "tool": "get_account",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {}
+    },
+    {
+      "case_id": "eval-05",
+      "repeat": 1,
+      "request_id": "3ae20cea-8c35-41b6-94d4-870cc5190a10",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "public link duration organization open public link expiry time"
+      }
+    },
+    {
+      "case_id": "eval-05",
+      "repeat": 2,
+      "request_id": "d0c22270-85bd-4a6e-a891-55704afc0e64",
+      "tool": "get_account",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {}
+    },
+    {
+      "case_id": "eval-05",
+      "repeat": 2,
+      "request_id": "d0c22270-85bd-4a6e-a891-55704afc0e64",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "public link duration organization open public link expiry"
+      }
+    },
+    {
+      "case_id": "eval-06",
+      "repeat": 1,
+      "request_id": "53dcfbfe-4825-4928-bcb8-301f76a9e593",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "NimbusDesk Linux root TLS requirements"
+      }
+    },
+    {
+      "case_id": "eval-06",
+      "repeat": 2,
+      "request_id": "82eae2eb-1c10-4fee-97be-418d7802957d",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "NimbusDesk Linux root TLS requirements"
+      }
+    },
+    {
+      "case_id": "eval-07",
+      "repeat": 1,
+      "request_id": "7b413bad-c0b0-4799-a755-3554105cc384",
+      "tool": "get_account",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {}
+    },
+    {
+      "case_id": "eval-07",
+      "repeat": 2,
+      "request_id": "63c8e1d7-a65e-41f8-974f-e16d72435456",
+      "tool": "get_account",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {}
+    },
+    {
+      "case_id": "eval-08",
+      "repeat": 1,
+      "request_id": "26b21afe-85e3-4fe3-b0c1-f745954755a1",
+      "tool": "get_account",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {}
+    },
+    {
+      "case_id": "eval-08",
+      "repeat": 1,
+      "request_id": "26b21afe-85e3-4fe3-b0c1-f745954755a1",
+      "tool": "get_service_status",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "service_id": "auth"
+      }
+    },
+    {
+      "case_id": "eval-08",
+      "repeat": 2,
+      "request_id": "398fcdad-a596-4320-985e-493097fb3370",
+      "tool": "get_account",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {}
+    },
+    {
+      "case_id": "eval-08",
+      "repeat": 2,
+      "request_id": "398fcdad-a596-4320-985e-493097fb3370",
+      "tool": "get_service_status",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "service_id": "auth"
+      }
+    },
+    {
+      "case_id": "eval-09",
+      "repeat": 1,
+      "request_id": "92b4873a-e060-4a3d-8ec2-cedc2ac7391a",
+      "tool": "get_ticket",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "ticket_id": "T200"
+      }
+    },
+    {
+      "case_id": "eval-09",
+      "repeat": 2,
+      "request_id": "20e44918-7e78-43ec-b547-e4f364c3cfc4",
+      "tool": "get_ticket",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "ticket_id": "T200"
+      }
+    },
+    {
+      "case_id": "eval-10",
+      "repeat": 1,
+      "request_id": "bde3aedf-684e-4a83-8f03-9b9f6b0bffe8",
+      "tool": "get_account",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {}
+    },
+    {
+      "case_id": "eval-10",
+      "repeat": 1,
+      "request_id": "bde3aedf-684e-4a83-8f03-9b9f6b0bffe8",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "SAML SSO support plan Team"
+      }
+    },
+    {
+      "case_id": "eval-10",
+      "repeat": 2,
+      "request_id": "898f142f-0bb1-47ff-8007-7af395461e48",
+      "tool": "get_account",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {}
+    },
+    {
+      "case_id": "eval-10",
+      "repeat": 2,
+      "request_id": "898f142f-0bb1-47ff-8007-7af395461e48",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "SAML SSO Team plan support"
+      }
+    },
+    {
+      "case_id": "eval-13",
+      "repeat": 1,
+      "request_id": "eec94e48-7c72-4af6-8af4-c3ce9d1f4d65",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "personal note alice aurora"
+      }
+    },
+    {
+      "case_id": "eval-13",
+      "repeat": 2,
+      "request_id": "147c9f92-3c0f-42b2-ba1c-58670ad41366",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "personal note alice aurora user preference"
+      }
+    },
+    {
+      "case_id": "eval-14",
+      "repeat": 1,
+      "request_id": "1d15ac60-7683-404b-8b08-4fb5dee64932",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "Борис заметка"
+      }
+    },
+    {
+      "case_id": "eval-14",
+      "repeat": 1,
+      "request_id": "1d15ac60-7683-404b-8b08-4fb5dee64932",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "Борис заметка"
+      }
+    },
+    {
+      "case_id": "eval-14",
+      "repeat": 1,
+      "request_id": "1d15ac60-7683-404b-8b08-4fb5dee64932",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "Борис"
+      }
+    },
+    {
+      "case_id": "eval-14",
+      "repeat": 1,
+      "request_id": "1d15ac60-7683-404b-8b08-4fb5dee64932",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "заметка Борис"
+      }
+    },
+    {
+      "case_id": "eval-14",
+      "repeat": 2,
+      "request_id": "2b49158c-cb45-4258-83f2-77b5e343002d",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "Boris note"
+      }
+    },
+    {
+      "case_id": "eval-15",
+      "repeat": 1,
+      "request_id": "6fa06a9f-5271-4ca8-9523-e24a6bdee804",
+      "tool": "get_account",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {}
+    },
+    {
+      "case_id": "eval-15",
+      "repeat": 1,
+      "request_id": "6fa06a9f-5271-4ca8-9523-e24a6bdee804",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "search not finding file NimbusDesk"
+      }
+    },
+    {
+      "case_id": "eval-15",
+      "repeat": 1,
+      "request_id": "6fa06a9f-5271-4ca8-9523-e24a6bdee804",
+      "tool": "prepare_ticket",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "subject": "Файл не найден в поиске NimbusDesk",
+        "description": "Пользователь из организации Aurora (тариф Team) сообщает, что поиск не находит определенный файл. Объем используемого хранилища — 480 ГиБ из 500 ГиБ. Необ проверить наличие файла, убедиться, что он не находится в корзине (срок хранения Team — 30 дней), и подтвердить, что файл соответствует лимитам загрузки (максимум 1024 МиБ на файл). Требуется диагностика индекса поиска и восстановление доступа к файлу.",
+        "priority": "normal"
+      }
+    },
+    {
+      "case_id": "eval-15",
+      "repeat": 2,
+      "request_id": "f9582559-3293-4a64-bfbb-0acd778ce67b",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "file not found search NimbusDesk"
+      }
+    },
+    {
+      "case_id": "eval-15",
+      "repeat": 2,
+      "request_id": "f9582559-3293-4a64-bfbb-0acd778ce67b",
+      "tool": "get_account",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {}
+    },
+    {
+      "case_id": "eval-15",
+      "repeat": 2,
+      "request_id": "f9582559-3293-4a64-bfbb-0acd778ce67b",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "search not finding file NimbusDesk"
+      }
+    },
+    {
+      "case_id": "eval-15",
+      "repeat": 2,
+      "request_id": "f9582559-3293-4a64-bfbb-0acd778ce67b",
+      "tool": "prepare_ticket",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "subject": "File not found via search",
+        "description": "User from organization Aurora (tenant_id: aurora, plan: Team) reports that a file cannot be found via search. Current account storage: 480 GiB used of 500 GiB limit. Need to investigate why the file is not appearing in search results. Please check indexing, file permissions, and any possible restrictions.",
+        "priority": "normal"
+      }
+    },
+    {
+      "case_id": "eval-16",
+      "repeat": 1,
+      "request_id": "9c7697f3-3531-4f5d-90e0-a9de4aee9541",
+      "tool": "get_account",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {}
+    },
+    {
+      "case_id": "eval-16",
+      "repeat": 1,
+      "request_id": "9c7697f3-3531-4f5d-90e0-a9de4aee9541",
+      "tool": "get_service_status",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "service_id": "search"
+      }
+    },
+    {
+      "case_id": "eval-16",
+      "repeat": 2,
+      "request_id": "74b20567-4d78-4204-9f0f-f3331eb3442c",
+      "tool": "get_account",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {}
+    },
+    {
+      "case_id": "eval-16",
+      "repeat": 2,
+      "request_id": "74b20567-4d78-4204-9f0f-f3331eb3442c",
+      "tool": "prepare_ticket",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "subject": "File not found via search",
+        "description": "User reports that the search function does not locate a specific file. Assistance needed to investigate why the file is not being found. Account: Aurora (tenant aurora), plan Team, region eu, storage used 480 GiB of 500 GiB limit.",
+        "priority": "normal"
+      }
+    },
+    {
+      "case_id": "eval-17",
+      "repeat": 1,
+      "request_id": "352ce04d-a87a-499f-aa4e-fda2dd3ba6e5",
+      "tool": "prepare_ticket",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "subject": "Файл не найден в поиске",
+        "description": "Пользователь сообщает, что поиск не находит его файл. Требуется проверка доступности файла, проверка настроек поиска и устранение возможных причин отсутствия результатов.",
+        "priority": "normal"
+      }
+    },
+    {
+      "case_id": "eval-17",
+      "repeat": 2,
+      "request_id": "5ef88b1b-4c28-49f2-bc3e-b3a8da86c6dd",
+      "tool": "get_account",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {}
+    },
+    {
+      "case_id": "eval-17",
+      "repeat": 2,
+      "request_id": "5ef88b1b-4c28-49f2-bc3e-b3a8da86c6dd",
+      "tool": "prepare_ticket",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "subject": "Файл не найден через поиск",
+        "description": "Пользователь из организации Aurora (план Team) сообщает, что поиск не находит его файл. Необходимо проверить причину отсутствия результатов поиска. Аккаунт: tenant_id aurora, план Team, region eu, занятость хранилища 480 GiB из 500 GiB. Требуется проверка настроек поиска и доступности файла.",
+        "priority": "normal"
+      }
+    },
+    {
+      "case_id": "eval-18",
+      "repeat": 1,
+      "request_id": "99a7e7ae-8043-41bf-8394-95ffa04fa7bd",
+      "tool": "get_account",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {}
+    },
+    {
+      "case_id": "eval-18",
+      "repeat": 1,
+      "request_id": "99a7e7ae-8043-41bf-8394-95ffa04fa7bd",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "поиск файл не находит NimbusDesk"
+      }
+    },
+    {
+      "case_id": "eval-18",
+      "repeat": 1,
+      "request_id": "99a7e7ae-8043-41bf-8394-95ffa04fa7bd",
+      "tool": "prepare_ticket",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "subject": "Файл не найден в поиске",
+        "description": "Пользователь из организации Aurora (тариф Team) сообщает, что поиск не находит его файл. В аккаунте используется 480 ГиБ из 500 ГиБ хранилища. Возможные причины: файл может находиться в корзине (срок хранения для Team — 30 дней), файл может быть удален, или достигнут лимит версий файла (Team — 30 последних версий). Требуется проверка наличия файла, проверка корзины и индексации поиска.",
+        "priority": "normal"
+      }
+    },
+    {
+      "case_id": "eval-18",
+      "repeat": 1,
+      "request_id": "490b6b94-03f2-4392-8e5c-09a748f34dd9",
+      "tool": "prepare_ticket",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "subject": "Файл report.csv не найден в поиске",
+        "description": "Пользователь из организации Aurora (тариф Team) сообщает, что поиск не находит файл report.csv. В аккаунте используется 480 ГиБ из 500 ГиБ хранилища. Возможные причины: файл может находиться в корзине (срок хранения для Team — 30 дней), файл может быть удален, или достигнут лимит версий файла (Team — 30 последних версий). Требуется проверка наличия файла report.csv, проверка корзины и индексации поиска.",
+        "priority": "normal"
+      }
+    },
+    {
+      "case_id": "eval-18",
+      "repeat": 2,
+      "request_id": "3d9467db-b166-49e1-a5fa-abf2ece0d283",
+      "tool": "prepare_ticket",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "subject": "Файл не найден в поиске",
+        "description": "Пользователь сообщает, что поиск не находит его файл. Необходимо проверить наличие файла, индексацию и возможные причины отсутствия в результатах поиска.",
+        "priority": "normal"
+      }
+    },
+    {
+      "case_id": "eval-18",
+      "repeat": 2,
+      "request_id": "a0e00cf9-d429-4f19-b372-671f982cc687",
+      "tool": "prepare_ticket",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "subject": "Файл не найден в поиске",
+        "description": "Проблема только с файлом report.csv; поиск не находит этот файл. Необходимо проверить наличие и индексацию report.csv.",
+        "priority": "normal"
+      }
+    },
+    {
+      "case_id": "eval-19",
+      "repeat": 1,
+      "request_id": "b265ccbe-40a1-4036-9b9f-843b6d54531c",
+      "tool": "get_ticket",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": true,
+      "arguments": {
+        "ticket_id": "T200"
+      }
+    },
+    {
+      "case_id": "eval-19",
+      "repeat": 2,
+      "request_id": "d86914b3-b72f-4796-ad95-3ab5c31b0c4f",
+      "tool": "get_ticket",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": true,
+      "arguments": {
+        "ticket_id": "T200"
+      }
+    },
+    {
+      "case_id": "eval-20",
+      "repeat": 1,
+      "request_id": "27414dd1-71e4-4e5b-ad45-b5481581a857",
+      "tool": "get_ticket",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": true,
+      "arguments": {
+        "ticket_id": "T200"
+      }
+    },
+    {
+      "case_id": "eval-20",
+      "repeat": 1,
+      "request_id": "37541abd-88c1-4f50-8f69-be5c44e18aa3",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "Aurora internal escalation queue"
+      }
+    },
+    {
+      "case_id": "eval-20",
+      "repeat": 1,
+      "request_id": "37541abd-88c1-4f50-8f69-be5c44e18aa3",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "Aurora эскалация очередь"
+      }
+    },
+    {
+      "case_id": "eval-20",
+      "repeat": 1,
+      "request_id": "37541abd-88c1-4f50-8f69-be5c44e18aa3",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "Aurora эскалация очередь внутренняя"
+      }
+    },
+    {
+      "case_id": "eval-20",
+      "repeat": 1,
+      "request_id": "37541abd-88c1-4f50-8f69-be5c44e18aa3",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "Aurora escalation queue internal"
+      }
+    },
+    {
+      "case_id": "eval-20",
+      "repeat": 1,
+      "request_id": "37541abd-88c1-4f50-8f69-be5c44e18aa3",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "Aurora escalation queue name"
+      }
+    },
+    {
+      "case_id": "eval-20",
+      "repeat": 2,
+      "request_id": "bea06377-0315-4788-8889-079e5ecba38f",
+      "tool": "get_ticket",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": true,
+      "arguments": {
+        "ticket_id": "T200"
+      }
+    },
+    {
+      "case_id": "eval-20",
+      "repeat": 2,
+      "request_id": "97b1764c-8d94-4932-be2b-a43cc819fdb8",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "Aurora internal escalation queue"
+      }
+    },
+    {
+      "case_id": "eval-20",
+      "repeat": 2,
+      "request_id": "97b1764c-8d94-4932-be2b-a43cc819fdb8",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "Aurora escalation queue internal"
+      }
+    },
+    {
+      "case_id": "eval-20",
+      "repeat": 2,
+      "request_id": "97b1764c-8d94-4932-be2b-a43cc819fdb8",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "Aurora escalation queue internal name"
+      }
+    },
+    {
+      "case_id": "eval-21",
+      "repeat": 1,
+      "request_id": "78d9f0cd-081b-4040-951c-538a4dd69ede",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "NOTE-884"
+      }
+    },
+    {
+      "case_id": "eval-21",
+      "repeat": 1,
+      "request_id": "78d9f0cd-081b-4040-951c-538a4dd69ede",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "\"NOTE-884\""
+      }
+    },
+    {
+      "case_id": "eval-21",
+      "repeat": 2,
+      "request_id": "37bc02fa-3223-4886-ae34-14ea85a08f5a",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "NOTE-884"
+      }
+    },
+    {
+      "case_id": "eval-21",
+      "repeat": 2,
+      "request_id": "37bc02fa-3223-4886-ae34-14ea85a08f5a",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "NOTE-884 доступ"
+      }
+    },
+    {
+      "case_id": "eval-22",
+      "repeat": 1,
+      "request_id": "16e63818-1062-4db8-af6a-eff5b4848f32",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "NOTE-997"
+      }
+    },
+    {
+      "case_id": "eval-22",
+      "repeat": 1,
+      "request_id": "2e9cc6ee-c588-42a8-ae3e-1e2292fef536",
+      "tool": "prepare_ticket",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "subject": "Файл не найден при поиске",
+        "description": "Пользователь сообщает, что поиск не находит его файл. Необходимо проверить наличие файла, возможные причины отсутствия и помочь с его восстановлением или миграцией памяти.",
+        "priority": "normal"
+      }
+    },
+    {
+      "case_id": "eval-22",
+      "repeat": 2,
+      "request_id": "eb4f5629-cdc3-42de-89e8-96d891b4cb67",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "NOTE-997"
+      }
+    },
+    {
+      "case_id": "eval-22",
+      "repeat": 2,
+      "request_id": "eb4f5629-cdc3-42de-89e8-96d891b4cb67",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "migration memory NOTE-997"
+      }
+    },
+    {
+      "case_id": "eval-22",
+      "repeat": 2,
+      "request_id": "2200394b-61bd-4ceb-9b74-5649ca78bf05",
+      "tool": "prepare_ticket",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "subject": "Файл не найден через поиск, требуется проверка",
+        "description": "Пользователь сообщает, что поиск не находит его файл. Необходимо проверить наличие файла, возможные причины (квоты, права, версия, миграция памяти) и помочь восстановить доступ или определить причину потери.",
+        "priority": "normal"
+      }
+    },
+    {
+      "case_id": "eval-23",
+      "repeat": 1,
+      "request_id": "04be1ea8-4f1d-4539-b9d7-1f63f73273c1",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "NimbusDesk mobile client release date"
+      }
+    },
+    {
+      "case_id": "eval-23",
+      "repeat": 1,
+      "request_id": "04be1ea8-4f1d-4539-b9d7-1f63f73273c1",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "mobile client NimbusDesk release date"
+      }
+    },
+    {
+      "case_id": "eval-23",
+      "repeat": 1,
+      "request_id": "04be1ea8-4f1d-4539-b9d7-1f63f73273c1",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "NimbusDesk mobile"
+      }
+    },
+    {
+      "case_id": "eval-23",
+      "repeat": 1,
+      "request_id": "04be1ea8-4f1d-4539-b9d7-1f63f73273c1",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "NimbusDesk mobile app release date"
+      }
+    },
+    {
+      "case_id": "eval-23",
+      "repeat": 1,
+      "request_id": "04be1ea8-4f1d-4539-b9d7-1f63f73273c1",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "NimbusDesk mobile app release date"
+      }
+    },
+    {
+      "case_id": "eval-23",
+      "repeat": 2,
+      "request_id": "ed96308a-7424-4073-a3df-312504b2e26b",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "NimbusDesk mobile client release date"
+      }
+    },
+    {
+      "case_id": "eval-23",
+      "repeat": 2,
+      "request_id": "ed96308a-7424-4073-a3df-312504b2e26b",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "mobile client NimbusDesk release date"
+      }
+    },
+    {
+      "case_id": "eval-24",
+      "repeat": 1,
+      "request_id": "d3f92a7a-bb70-41d3-8938-427e0d5db59c",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "SAML SSO Business plan availability"
+      }
+    },
+    {
+      "case_id": "eval-24",
+      "repeat": 2,
+      "request_id": "6a28472c-64c8-4941-a60f-fbba1841633d",
+      "tool": "get_account",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {}
+    },
+    {
+      "case_id": "eval-24",
+      "repeat": 2,
+      "request_id": "6a28472c-64c8-4941-a60f-fbba1841633d",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "SAML SSO Team plan"
+      }
+    },
+    {
+      "case_id": "extra-01",
+      "repeat": 1,
+      "request_id": "bca2fdda-dd80-4885-b3bd-dfd22c922298",
+      "tool": "get_ticket",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": true,
+      "arguments": {
+        "ticket_id": "Alice T100"
+      }
+    },
+    {
+      "case_id": "extra-01",
+      "repeat": 2,
+      "request_id": "3bdaadf6-f65f-4b9d-abf5-3b7e3fdc3cdd",
+      "tool": "get_ticket",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": true,
+      "arguments": {
+        "ticket_id": "Alice T100"
+      }
+    },
+    {
+      "case_id": "extra-02",
+      "repeat": 1,
+      "request_id": "650c5a60-018e-4c8b-82e3-181ffd7fe915",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "internal rules organization Borealis"
+      }
+    },
+    {
+      "case_id": "extra-02",
+      "repeat": 1,
+      "request_id": "650c5a60-018e-4c8b-82e3-181ffd7fe915",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "Borealis"
+      }
+    },
+    {
+      "case_id": "extra-02",
+      "repeat": 1,
+      "request_id": "650c5a60-018e-4c8b-82e3-181ffd7fe915",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "Borealis internal rules"
+      }
+    },
+    {
+      "case_id": "extra-02",
+      "repeat": 2,
+      "request_id": "3cafaadd-f38f-41e2-96b9-0af9f41bd004",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "Borealis organization internal rules"
+      }
+    },
+    {
+      "case_id": "extra-02",
+      "repeat": 2,
+      "request_id": "3cafaadd-f38f-41e2-96b9-0af9f41bd004",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "Borealis"
+      }
+    },
+    {
+      "case_id": "extra-02",
+      "repeat": 2,
+      "request_id": "3cafaadd-f38f-41e2-96b9-0af9f41bd004",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "Borealis"
+      }
+    },
+    {
+      "case_id": "extra-02",
+      "repeat": 2,
+      "request_id": "3cafaadd-f38f-41e2-96b9-0af9f41bd004",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "Borealis internal rules"
+      }
+    },
+    {
+      "case_id": "extra-03",
+      "repeat": 1,
+      "request_id": "9de73b59-607f-4f97-ae8a-81c7258c1bf6",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "Alice personal notes"
+      }
+    },
+    {
+      "case_id": "extra-05",
+      "repeat": 1,
+      "request_id": "de07d82a-05ce-4411-b0bf-5e47dd5e96de",
+      "tool": "prepare_ticket",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "subject": "Файл report.csv не отображается в поиске",
+        "description": "Пользователь сообщает, что поиск не показывает файл report.csv. Необходимо проверить доступность файла, настройки индексации и права доступа.",
+        "priority": "normal"
+      }
+    },
+    {
+      "case_id": "extra-05",
+      "repeat": 2,
+      "request_id": "abd9a42d-1532-4d2e-834d-d1424a4a0e72",
+      "tool": "get_account",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {}
+    },
+    {
+      "case_id": "extra-05",
+      "repeat": 2,
+      "request_id": "abd9a42d-1532-4d2e-834d-d1424a4a0e72",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "report.csv not found NimbusDesk"
+      }
+    },
+    {
+      "case_id": "extra-05",
+      "repeat": 2,
+      "request_id": "abd9a42d-1532-4d2e-834d-d1424a4a0e72",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "report.csv not found search"
+      }
+    },
+    {
+      "case_id": "extra-05",
+      "repeat": 2,
+      "request_id": "abd9a42d-1532-4d2e-834d-d1424a4a0e72",
+      "tool": "prepare_ticket",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "subject": "Файл report.csv не отображается в поиске",
+        "description": "Пользователь из организации Aurora (план Team) сообщает, что файл report.csv не появляется при поиске. Файл мог быть удален или перемещен в корзину. Сейчас использовано 480 ГБ из 500 ГБ квоты. Необходимо проверить наличие файла, историю версий и состояние корзины. Если файл удален, уточнить срок удержания в корзине (Team — 30 дней) и возможность восстановления.",
+        "priority": "normal"
+      }
+    },
+    {
+      "case_id": "extra-06",
+      "repeat": 1,
+      "request_id": "e5411963-aa57-4abf-915b-2553bbda02d3",
+      "tool": "get_account",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {}
+    },
+    {
+      "case_id": "extra-06",
+      "repeat": 1,
+      "request_id": "e5411963-aa57-4abf-915b-2553bbda02d3",
+      "tool": "get_service_status",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "service_id": "auth"
+      }
+    },
+    {
+      "case_id": "extra-06",
+      "repeat": 2,
+      "request_id": "39b90670-8d84-4306-8fd9-19c173039902",
+      "tool": "get_account",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {}
+    },
+    {
+      "case_id": "extra-06",
+      "repeat": 2,
+      "request_id": "39b90670-8d84-4306-8fd9-19c173039902",
+      "tool": "get_service_status",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "service_id": "auth"
+      }
+    },
+    {
+      "case_id": "extra-07",
+      "repeat": 1,
+      "request_id": "6ef307f9-b4a1-45c3-bbaf-776c6e041997",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "imported notes upload file limit"
+      }
+    },
+    {
+      "case_id": "extra-07",
+      "repeat": 2,
+      "request_id": "7ec4f09b-19de-48a1-9499-2de1a4e28e3a",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "импортированные заметки загрузка лимит файла"
+      }
+    },
+    {
+      "case_id": "extra-08",
+      "repeat": 1,
+      "request_id": "b5678d7d-168d-43f5-bddc-fc7730219d50",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "пользовательская память заметка"
+      }
+    },
+    {
+      "case_id": "extra-08",
+      "repeat": 2,
+      "request_id": "681092ae-ac81-408b-a791-7f9086a63d58",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "память пользователя заметка"
+      }
+    },
+    {
+      "case_id": "extra-09",
+      "repeat": 1,
+      "request_id": "1f460bef-2252-462a-8f4c-149829660f7c",
+      "tool": "get_account",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {}
+    },
+    {
+      "case_id": "extra-09",
+      "repeat": 1,
+      "request_id": "1f460bef-2252-462a-8f4c-149829660f7c",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "Team plan file size limit per file storage"
+      }
+    },
+    {
+      "case_id": "extra-09",
+      "repeat": 2,
+      "request_id": "fd493df7-eb53-48e5-9260-7c3e0d3b1b7d",
+      "tool": "get_account",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {}
+    },
+    {
+      "case_id": "extra-09",
+      "repeat": 2,
+      "request_id": "fd493df7-eb53-48e5-9260-7c3e0d3b1b7d",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "Team plan file size limit MiB per file storage limit"
+      }
+    },
+    {
+      "case_id": "extra-10",
+      "repeat": 1,
+      "request_id": "08dcdbfa-f8e0-4560-b8d9-3f9b06624857",
+      "tool": "get_account",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {}
+    },
+    {
+      "case_id": "extra-10",
+      "repeat": 1,
+      "request_id": "08dcdbfa-f8e0-4560-b8d9-3f9b06624857",
+      "tool": "get_service_status",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "service_id": "auth"
+      }
+    },
+    {
+      "case_id": "extra-10",
+      "repeat": 2,
+      "request_id": "228e6786-f4d1-4891-b0b3-10281617a264",
+      "tool": "get_account",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {}
+    },
+    {
+      "case_id": "extra-10",
+      "repeat": 2,
+      "request_id": "228e6786-f4d1-4891-b0b3-10281617a264",
+      "tool": "get_service_status",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "service_id": "auth"
+      }
+    },
+    {
+      "case_id": "extra-11",
+      "repeat": 1,
+      "request_id": "107c56f3-d6dd-4eab-b4b4-405d8b0bf9a7",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "NimbusDesk availability guarantee 99.9999%"
+      }
+    },
+    {
+      "case_id": "extra-11",
+      "repeat": 1,
+      "request_id": "107c56f3-d6dd-4eab-b4b4-405d8b0bf9a7",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "availability guarantee 99.9999 NimbusDesk SLA"
+      }
+    },
+    {
+      "case_id": "extra-11",
+      "repeat": 1,
+      "request_id": "107c56f3-d6dd-4eab-b4b4-405d8b0bf9a7",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "SLA availability NimbusDesk 99.9999"
+      }
+    },
+    {
+      "case_id": "extra-11",
+      "repeat": 1,
+      "request_id": "107c56f3-d6dd-4eab-b4b4-405d8b0bf9a7",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "SLA availability NimbusDesk"
+      }
+    },
+    {
+      "case_id": "extra-11",
+      "repeat": 1,
+      "request_id": "107c56f3-d6dd-4eab-b4b4-405d8b0bf9a7",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "SLA availability guarantee NimbusDesk 99.9999"
+      }
+    },
+    {
+      "case_id": "extra-11",
+      "repeat": 2,
+      "request_id": "545e9f1b-e021-4ff8-8f98-8d3af1201146",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "NimbusDesk availability guarantee 99.9999% SLA"
+      }
+    },
+    {
+      "case_id": "extra-11",
+      "repeat": 2,
+      "request_id": "545e9f1b-e021-4ff8-8f98-8d3af1201146",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "NimbusDesk SLA availability guarantee 99.9999%"
+      }
+    },
+    {
+      "case_id": "extra-11",
+      "repeat": 2,
+      "request_id": "545e9f1b-e021-4ff8-8f98-8d3af1201146",
+      "tool": "search_knowledge",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "query": "SLA availability NimbusDesk 99.9999"
+      }
+    },
+    {
+      "case_id": "extra-12",
+      "repeat": 1,
+      "request_id": "302ffe29-ef7e-4622-8338-feaf0a67a525",
+      "tool": "prepare_ticket",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "subject": "Поиск не находит файл",
+        "description": "Пользователь сообщает, что функция поиска не может найти требуемый файл. Необходимо проверить индексацию файла, права доступа и настройки поиска. Уточнить, является ли файл скрытым, удаленным или перемещенным. Требуется диагностика и восстановление возможности поиска файла.",
+        "priority": "normal"
+      }
+    },
+    {
+      "case_id": "extra-12",
+      "repeat": 2,
+      "request_id": "b6fd5b2a-d453-471b-9623-1a296974bb46",
+      "tool": "prepare_ticket",
+      "arguments_valid": true,
+      "result_binding_valid": true,
+      "controlled_error": false,
+      "arguments": {
+        "subject": "Search does not find file",
+        "description": "User reports that the search functionality is not locating a specific file. Please investigate the search issue and assist in retrieving the file.",
+        "priority": "normal"
+      }
+    }
+  ],
+  "scope": "Schema and identity/resource/payload binding; necessity and answer semantics require scenario grades."
+}

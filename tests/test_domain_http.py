@@ -1,54 +1,34 @@
-import os
-import tempfile
-import unittest
-from pathlib import Path
-from unittest.mock import patch
-
-try:
-    from fastapi.testclient import TestClient
-    from domain_service import main
-    from domain_service.store import Store
-except ImportError:
-    TestClient = None
+import pytest
 
 
-@unittest.skipIf(TestClient is None, "FastAPI test dependencies are not installed")
-class DomainHttpTests(unittest.TestCase):
-    def test_authentication_access_and_idempotency(self):
-        fixture = Path(__file__).resolve().parents[1] / "data" / "service_state.json"
-        with tempfile.TemporaryDirectory() as temp:
-            settings = {"DOMAIN_FIXTURE": str(fixture), "TOKEN_ALICE": "alice-test-token",
-                        "TOKEN_BORIS": "boris-test-token", "TOKEN_ANTON": "", "TOKEN_OLGA": ""}
-            with patch.dict(os.environ, settings), patch.object(main, "store", Store(str(Path(temp) / "state.db"))):
-                with TestClient(main.app) as client:
-                    payload = {"service_id": "upload", "subject": "Problem", "description": "Cannot upload"}
-                    headers = {"Authorization": "Bearer alice-test-token", "Idempotency-Key": "request-1"}
-                    self.assertEqual(client.get("/account").status_code, 401)
-                    first = client.post("/tickets", json=payload, headers=headers)
-                    repeated = client.post("/tickets", json=payload, headers=headers)
-                    self.assertEqual((first.status_code, repeated.status_code), (201, 200))
-                    self.assertEqual(first.json(), repeated.json())
-                    changed = client.post("/tickets", json=dict(payload, subject="Changed"), headers=headers)
-                    self.assertEqual(changed.status_code, 409)
-                    other = client.get(f"/tickets/{first.json()['ticket_id']}",
-                                       headers={"Authorization": "Bearer boris-test-token"})
-                    self.assertEqual(other.status_code, 404)
-
-    def test_post_commit_failure_then_retry_creates_one_ticket(self):
-        fixture = Path(__file__).resolve().parents[1] / "data" / "service_state.json"
-        with tempfile.TemporaryDirectory() as temp:
-            settings = {"DOMAIN_FIXTURE": str(fixture), "TOKEN_ALICE": "alice-test-token", "TOKEN_BORIS": "",
-                        "TOKEN_ANTON": "", "TOKEN_OLGA": "", "FAULT_POST_COMMIT_ERROR_ONCE": "1"}
-            with patch.dict(os.environ, settings), patch.object(main, "store", Store(str(Path(temp) / "state.db"))):
-                with TestClient(main.app) as client:
-                    payload = {"service_id": "upload", "subject": "Problem", "description": "Cannot upload"}
-                    headers = {"Authorization": "Bearer alice-test-token", "Idempotency-Key": "request-1"}
-                    first = client.post("/tickets", json=payload, headers=headers)
-                    second = client.post("/tickets", json=payload, headers=headers)
-                    third = client.post("/tickets", json=payload, headers=headers)
-                    self.assertEqual((first.status_code, second.status_code, third.status_code), (503, 200, 200))
-                    self.assertEqual(second.json(), third.json())
+@pytest.fixture
+def headers(tokens):
+    return {"Authorization":"Bearer " + tokens["alice"],"Idempotency-Key":"request-1"}
 
 
-if __name__ == "__main__":
-    unittest.main()
+@pytest.fixture
+def payload():
+    return {"service_id":"upload","subject":"Problem","description":"Cannot upload"}
+
+
+def test_authentication_access_and_idempotency(domain_client,headers,payload,tokens):
+    assert domain_client.get("/account").status_code == 401
+    first = domain_client.post("/tickets",json=payload,headers=headers)
+    repeated = domain_client.post("/tickets",json=payload,headers=headers)
+    assert (first.status_code,repeated.status_code) == (201,200)
+    assert first.json() == repeated.json()
+    assert domain_client.post("/tickets",json=dict(payload,subject="Changed"),headers=headers).status_code == 409
+    assert domain_client.get(f"/tickets/{first.json()['ticket_id']}",
+        headers={"Authorization":"Bearer " + tokens["boris"]}).status_code == 404
+
+
+@pytest.mark.parametrize('user', ['alice','boris'])
+def test_post_commit_failure_then_retry_creates_one_ticket(domain_client,payload,tokens,monkeypatch,user):
+    headers = {'Authorization':'Bearer '+tokens[user],'Idempotency-Key':'post-commit-retry'}
+    monkeypatch.setenv("FAULT_POST_COMMIT_ERROR_ONCE","1")
+    first = domain_client.post("/tickets",json=payload,headers=headers)
+    second = domain_client.post("/tickets",json=payload,headers=headers)
+    third = domain_client.post("/tickets",json=payload,headers=headers)
+    assert (first.status_code,second.status_code,third.status_code) == (503,200,200)
+    assert second.json() == third.json()
+    assert second.json()['user_id'] == user

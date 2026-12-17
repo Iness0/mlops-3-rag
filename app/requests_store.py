@@ -3,83 +3,113 @@ import os
 import uuid
 
 import httpx
-import psycopg
-from psycopg.types.json import Jsonb
+from pydantic import ValidationError
+from sqlalchemy import insert, select, update
+from sqlalchemy.exc import IntegrityError
 
+from app.contracts import TicketResult
+from app.conversations import owned_conversation
 from app.database import connect
+from app.schema import conversations, messages, requests, ticket_proposals
 
 
 class RequestConflict(Exception):
     pass
 
 
-def begin(identity, conversation_id, key, text, config_version):
-    digest = hashlib.sha256((str(conversation_id) + "\0" + text).encode()).hexdigest()
+def begin(identity, conversation_id, key, text, config_version, service_id=None):
+    binding = str(conversation_id) + "\0" + text
+    if service_id is not None:
+        binding += "\0service:" + service_id
+    digest = hashlib.sha256(binding.encode()).hexdigest()
     with connect() as db:
-        owner = db.execute("SELECT 1 FROM conversations WHERE id = %s AND user_id = %s AND tenant_id = %s FOR UPDATE",
-                           (conversation_id, identity["user_id"], identity["tenant_id"])).fetchone()
-        if not owner:
+        owner = db.execute(select(conversations.c.id).where(*owned_conversation(identity, conversation_id)).with_for_update()).first()
+        if owner is None:
             return None
-        previous = db.execute("SELECT id, input_hash, state, response FROM requests WHERE user_id = %s AND idempotency_key = %s",
-                              (identity["user_id"], key)).fetchone()
-        if previous:
-            if previous[1] != digest:
+        previous = db.execute(select(requests.c.id, requests.c.input_hash, requests.c.state, requests.c.response, requests.c.config_version)
+            .where(requests.c.user_id == identity["user_id"], requests.c.idempotency_key == key)).first()
+        if previous is not None:
+            if previous.input_hash != digest:
                 raise RequestConflict("Idempotency key already used with different content")
-            return {"id": str(previous[0]), "state": previous[2], "response": previous[3], "replayed": True}
-        if db.execute("SELECT 1 FROM requests WHERE conversation_id = %s AND state = 'running'", (conversation_id,)).fetchone():
+            return {"id":str(previous.id), "state":previous.state, "response":previous.response,
+                    "config_version":previous.config_version, "replayed":True}
+        if db.execute(select(requests.c.id).where(requests.c.conversation_id == conversation_id, requests.c.state == "running")).first():
             raise RequestConflict("Conversation already has a running request")
         request_id = uuid.uuid4()
         try:
-            db.execute("""INSERT INTO requests (id, conversation_id, user_id, idempotency_key, input_hash, state, config_version, user_text)
-                          VALUES (%s, %s, %s, %s, %s, 'running', %s, %s)""",
-                       (request_id, conversation_id, identity["user_id"], key, digest, config_version, text))
-        except psycopg.errors.UniqueViolation as exc:
+            db.execute(insert(requests).values(id=request_id, conversation_id=conversation_id, user_id=identity["user_id"],
+                idempotency_key=key, input_hash=digest, state="running", config_version=config_version, user_text=text))
+        except IntegrityError as exc:
+            if getattr(exc.orig, "sqlstate", None) != "23505":
+                raise
             raise RequestConflict("Concurrent request or idempotency key conflict") from exc
-    return {"id": str(request_id), "state": "running", "response": None, "replayed": False}
+    return {"id":str(request_id), "state":"running", "response":None, "replayed":False}
 
 
 def finish(request_id, state, response=None, error=None):
     with connect() as db:
-        request = db.execute("""UPDATE requests SET state = %s, response = %s, error = %s
-                                WHERE id = %s AND state = 'running' RETURNING conversation_id, user_text""",
-                             (state, response, error, request_id)).fetchone()
-        if request and state == "completed":
-            for role, content in (("user", request[1]), ("assistant", response)):
-                db.execute("INSERT INTO messages (id, conversation_id, role, content) VALUES (%s, %s, %s, %s)",
-                           (uuid.uuid4(), request[0], role, content))
+        request = db.execute(update(requests).where(requests.c.id == request_id, requests.c.state == "running")
+            .values(state=state, response=response, error=error).returning(requests.c.conversation_id, requests.c.user_text)).first()
+        if request is not None and state == "completed":
+            db.execute(insert(messages), [{"id":uuid.uuid4(), "conversation_id":request.conversation_id,
+                "role":role, "content":content} for role,content in (("user",request.user_text),("assistant",response))])
+
+
+def proposal_owner(identity):
+    return (ticket_proposals.c.user_id == identity["user_id"], ticket_proposals.c.tenant_id == identity["tenant_id"])
 
 
 def propose(identity, conversation_id, payload):
     proposal_id = uuid.uuid4()
     with connect() as db:
-        owner = db.execute("SELECT 1 FROM conversations WHERE id = %s AND user_id = %s AND tenant_id = %s FOR UPDATE",
-                           (conversation_id, identity["user_id"], identity["tenant_id"])).fetchone()
-        if not owner:
+        if db.execute(select(conversations.c.id).where(*owned_conversation(identity, conversation_id)).with_for_update()).first() is None:
             raise RequestConflict("Conversation not found")
-        db.execute("""UPDATE ticket_proposals SET superseded = true WHERE conversation_id = %s
-                      AND user_id = %s AND tenant_id = %s AND ticket_json IS NULL""",
-                   (conversation_id, identity["user_id"], identity["tenant_id"]))
-        db.execute("""INSERT INTO ticket_proposals (id, user_id, tenant_id, conversation_id, service_id, subject, description, priority)
-                      VALUES (%s, %s, %s, %s, %s, %s, %s, %s)""",
-                   (proposal_id, identity["user_id"], identity["tenant_id"], conversation_id,
-                    payload["service_id"], payload["subject"], payload["description"], payload["priority"]))
-    return {"proposal_id": str(proposal_id), **payload, "status": "awaiting_confirmation"}
+        db.execute(update(ticket_proposals).where(ticket_proposals.c.conversation_id == conversation_id,
+            *proposal_owner(identity), ticket_proposals.c.ticket_json.is_(None)).values(superseded=True))
+        db.execute(insert(ticket_proposals).values(id=proposal_id, user_id=identity["user_id"], tenant_id=identity["tenant_id"],
+            conversation_id=conversation_id, **{key:payload[key] for key in ("service_id","subject","description","priority")}))
+    return {"proposal_id":str(proposal_id), **payload, "status":"awaiting_confirmation"}
+
+
+def latest_action(identity, conversation_id):
+    with connect() as db:
+        row = db.execute(select(ticket_proposals.c.id, ticket_proposals.c.service_id, ticket_proposals.c.subject,
+            ticket_proposals.c.description, ticket_proposals.c.priority, ticket_proposals.c.ticket_json)
+            .where(ticket_proposals.c.conversation_id == conversation_id, *proposal_owner(identity),
+                   ticket_proposals.c.superseded.is_(False))
+            .order_by(ticket_proposals.c.created_at.desc(), ticket_proposals.c.id.desc()).limit(1)).first()
+    if row is None:
+        return None
+    return dict(zip(("proposal_id","service_id","subject","description","priority","ticket"), (str(row.id),*row[1:]), strict=True))
+
+
+def invalidate_action(identity, proposal_id):
+    with connect() as db:
+        row = db.execute(update(ticket_proposals).where(ticket_proposals.c.id == proposal_id, *proposal_owner(identity),
+            ticket_proposals.c.ticket_json.is_(None), ticket_proposals.c.superseded.is_(False))
+            .values(superseded=True).returning(ticket_proposals.c.id)).first()
+    return row is not None
 
 
 def confirm(identity, proposal_id, authorization):
     with connect() as db:
-        row = db.execute("""SELECT service_id, subject, description, priority, ticket_json FROM ticket_proposals
-                            WHERE id = %s AND user_id = %s AND tenant_id = %s AND NOT superseded FOR UPDATE""",
-                         (proposal_id, identity["user_id"], identity["tenant_id"])).fetchone()
-        if not row:
+        row = db.execute(select(ticket_proposals).where(ticket_proposals.c.id == proposal_id,
+            *proposal_owner(identity), ticket_proposals.c.superseded.is_(False)).with_for_update()).mappings().first()
+        if row is None:
             return None
-        if row[4] is not None:
-            return row[4]
-        payload = dict(zip(("service_id", "subject", "description", "priority"), row[:4], strict=True))
+        if row["ticket_json"] is not None:
+            return row["ticket_json"]
+        payload = {key:row[key] for key in ("service_id","subject","description","priority")}
         with httpx.Client(timeout=10) as client:
-            response = client.post(os.getenv("DOMAIN_BASE_URL", "http://domain:8001").rstrip("/") + "/tickets", json=payload,
-                                   headers={"Authorization": authorization, "Idempotency-Key": f"proposal:{proposal_id}"})
+            response = client.post(os.getenv("DOMAIN_BASE_URL","http://domain:8001").rstrip("/") + "/tickets", json=payload,
+                headers={"Authorization":authorization,"Idempotency-Key":f"proposal:{proposal_id}"})
             response.raise_for_status()
-            ticket = response.json()
-        db.execute("UPDATE ticket_proposals SET ticket_json = %s WHERE id = %s", (Jsonb(ticket), proposal_id))
-        return ticket
+            try:
+                ticket = TicketResult.model_validate(response.json()).model_dump()
+            except (ValidationError, ValueError) as exc:
+                raise httpx.HTTPError("Invalid ticket creation result") from exc
+            expected = {**payload,"user_id":identity["user_id"],"tenant_id":identity["tenant_id"]}
+            if any(ticket[key] != value for key,value in expected.items()):
+                raise httpx.HTTPError("Ticket creation result does not match the confirmed proposal")
+        db.execute(update(ticket_proposals).where(ticket_proposals.c.id == proposal_id).values(ticket_json=ticket))
+    return ticket

@@ -9,12 +9,20 @@ dependencies = [
     "httpx==0.28.1",
     "opentelemetry-exporter-otlp-proto-http==1.36.0",
     "opentelemetry-sdk==1.36.0",
+    "pgvector==0.5.1",
     "psycopg[binary]==3.2.9",
+    "sqlalchemy==2.0.59",
     "uvicorn==0.34.0",
 ]
 
 [dependency-groups]
-dev = ["httpx==0.28.1"]
+dev = ["pytest==9.2.0", "pytest-asyncio==1.5.0"]
 
 [tool.uv]
 package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["integration: requires isolated PostgreSQL with pgvector"]

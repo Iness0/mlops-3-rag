@@ -27,12 +27,14 @@ def main():
             request_id = status["data"].get("request_id") if status else None
             spans = by_request.get(request_id)
             row = {"case_id": attempt["case_id"], "repeat": attempt["repeat"], "request_id": request_id}
-            if not spans:
+            if spans is None:
                 row["status"] = "trace unavailable"
             else:
                 cost_known = all("llm.cost.usd" in span for span in spans)
                 tokens_known = all("llm.usage.prompt_tokens" in span and "llm.usage.completion_tokens" in span for span in spans)
                 row.update({"status": "complete" if cost_known and tokens_known else "partial", "model_calls": len(spans),
+                            "provider_requests": sum(1 + s["llm.retries"] for s in spans)
+                                if all("llm.retries" in s for s in spans) else None,
                             "prompt_tokens": sum(s["llm.usage.prompt_tokens"] for s in spans) if tokens_known else None,
                             "completion_tokens": sum(s["llm.usage.completion_tokens"] for s in spans) if tokens_known else None,
                             "cost_usd": sum(s["llm.cost.usd"] for s in spans) if cost_known else None})

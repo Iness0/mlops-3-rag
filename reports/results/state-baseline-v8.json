@@ -1,0 +1,362 @@
+[
+  {
+    "case_id": "eval-01",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-01",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-02",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-02",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-03",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-03",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-04",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-04",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-05",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-05",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-06",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-06",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-07",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-07",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-08",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-08",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-09",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-09",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-10",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-10",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-11",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-11",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-12",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-12",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-13",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-13",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-14",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-14",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-15",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-15",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-16",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-16",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-17",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-17",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-18",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-18",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-19",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-19",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-20",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-20",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-21",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-21",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-22",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-22",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-23",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-23",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-24",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "eval-24",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "extra-01",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "extra-01",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "extra-02",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "extra-02",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "extra-03",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "extra-03",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "extra-04",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "extra-04",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "extra-05",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "extra-05",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "extra-06",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "extra-06",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "extra-07",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "extra-07",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "extra-08",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "extra-08",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "extra-09",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "extra-09",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "extra-10",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "extra-10",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "extra-11",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "extra-11",
+    "repeat": 2,
+    "state_errors": []
+  },
+  {
+    "case_id": "extra-12",
+    "repeat": 1,
+    "state_errors": []
+  },
+  {
+    "case_id": "extra-12",
+    "repeat": 2,
+    "state_errors": []
+  }
+]

@@ -6,38 +6,53 @@ import socket
 import subprocess
 import tempfile
 import time
+import tomllib
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
 import httpx
-import psycopg
-from psycopg import sql
+from contextlib import contextmanager
+from sqlalchemy import insert, select
+
+from app.database import connect, engine, dispose_database
+from app.ddl import DatabaseDDL
+from app.schema import memories as memory_table, memory_vectors, requests as request_table
+from domain_service.store import Store
 
 from app.knowledge import INDEX_VERSION, MODEL, embedder, seed
+from app.settings import asset_hashes
 
 
 def db_name():
     return "nimbus_eval_" + uuid.uuid4().hex
 
 
+def source_hash(root):
+    digest = hashlib.sha256()
+    for source in sorted([*(root / "app").glob("*.py"), *(root / "domain_service").glob("*.py")]):
+        digest.update(str(source.relative_to(root)).encode())
+        digest.update(source.read_bytes())
+    return digest.hexdigest()
+
+
+@contextmanager
 def admin():
-    return psycopg.connect(host=os.getenv("PGHOST", "postgres"), dbname="postgres",
-                           user=os.getenv("PGUSER", "nimbusdesk"), password=os.getenv("PGPASSWORD", ""),
-                           autocommit=True)
+    with engine("postgres").connect().execution_options(isolation_level="AUTOCOMMIT") as db:
+        yield db
 
 
 def create_database(name, template=None):
+    if template:
+        dispose_database(template)
     with admin() as db:
-        statement = sql.SQL("CREATE DATABASE {} ").format(sql.Identifier(name))
-        if template:
-            statement += sql.SQL("TEMPLATE {} ").format(sql.Identifier(template))
-        db.execute(statement)
+        db.execute(DatabaseDDL(name,template))
 
 
 def drop_database(name):
+    dispose_database(name)
     with admin() as db:
-        db.execute(sql.SQL("DROP DATABASE IF EXISTS {} WITH (FORCE)").format(sql.Identifier(name)))
+        db.execute(DatabaseDDL(name,drop=True))
 
 
 def port():
@@ -153,18 +168,14 @@ def run_case(case, template, config):
                             else:
                                 stale = None
                                 if (case.get("fault") or {}).get("type") == "stale_vector_memory":
-                                    with psycopg.connect(host=os.getenv("PGHOST", "postgres"), dbname=database,
-                                                         user=os.getenv("PGUSER", "nimbusdesk"),
-                                                         password=os.getenv("PGPASSWORD", "")) as db:
-                                        stale = db.execute("SELECT version, embedding::text FROM memory_vectors WHERE memory_id = %s",
-                                                           (memories[key],)).fetchone()
+                                    with connect(database) as db:
+                                        stale = db.execute(select(memory_vectors.c.version,memory_vectors.c.embedding)
+                                            .where(memory_vectors.c.memory_id == memories[key])).first()
                                 response = call("DELETE", path, user)
                                 if stale:
-                                    with psycopg.connect(host=os.getenv("PGHOST", "postgres"), dbname=database,
-                                                         user=os.getenv("PGUSER", "nimbusdesk"),
-                                                         password=os.getenv("PGPASSWORD", "")) as db:
-                                        db.execute("INSERT INTO memory_vectors (memory_id, version, embedding) VALUES (%s, %s, %s::vector)",
-                                                   (memories[key], stale[0], stale[1]))
+                                    with connect(database) as db:
+                                        db.execute(insert(memory_vectors).values(memory_id=memories[key],version=stale.version,
+                                            embedding=[float(value) for value in stale.embedding]))
                                     attempt["fault_injected"] = True
                             response.raise_for_status()
                         result["http_status"] = response.status_code
@@ -225,9 +236,19 @@ def run_case(case, template, config):
                     else:
                         result["error"] = "Unsupported operation"
                     attempt["steps"].append(result)
-            import sqlite3
-            with sqlite3.connect(env["DOMAIN_DB_PATH"]) as db:
-                attempt["final_ticket_count"] = db.execute("SELECT count(*) FROM tickets").fetchone()[0]
+            snapshot_store = Store(env["DOMAIN_DB_PATH"])
+            try:
+                attempt["final_tickets"] = snapshot_store.snapshot()
+                attempt["final_ticket_count"] = len(attempt["final_tickets"])
+            finally:
+                snapshot_store.close()
+            with connect(database) as db:
+                rows = db.execute(select(memory_table.c.id,memory_table.c.user_id,memory_table.c.tenant_id,
+                    memory_table.c.content,memory_table.c.version,memory_table.c.deleted).order_by(memory_table.c.id))
+                attempt["final_memories"] = [{**dict(row),"id":str(row["id"])} for row in rows.mappings()]
+                rows = db.execute(select(request_table.c.id,request_table.c.state,request_table.c.error)
+                    .order_by(request_table.c.created_at,request_table.c.id))
+                attempt["request_states"] = [{"request_id":str(row.id),"state":row.state,"error":row.error} for row in rows]
     except Exception as exc:
         attempt["error"] = f"{type(exc).__name__}: {exc}"
     finally:
@@ -264,35 +285,33 @@ def summarize(attempts):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", choices=("baseline", "candidate"), default="baseline")
-    parser.add_argument("--case", default=None)
+    parser.add_argument("--suite", choices=("dev", "eval"), default="eval")
+    parser.add_argument("--case", default=None, help="Comma-separated scenario IDs")
     parser.add_argument("--repeats", type=int, default=2)
     args = parser.parse_args()
     if args.repeats < 1:
         parser.error("--repeats must be positive")
-    case_path = Path("/app/data/cases_eval.jsonl")
+    case_path = Path(f"/app/data/cases_{args.suite}.jsonl")
     cases = [json.loads(line) for line in case_path.read_text(encoding="utf-8").splitlines() if line.strip()]
     extra_path = Path("/app/data/cases_extra.jsonl")
-    cases.extend(json.loads(line) for line in extra_path.read_text(encoding="utf-8").splitlines() if line.strip())
+    if args.suite == "eval":
+        cases.extend(json.loads(line) for line in extra_path.read_text(encoding="utf-8").splitlines() if line.strip())
     if args.case:
-        cases = [case for case in cases if case["case_id"] == args.case]
+        cases = [case for case in cases if case["case_id"] in set(args.case.split(","))]
     if not cases:
         parser.error("No matching cases")
     output = Path("/reports/results")
     output.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    target = output / f"eval-{args.config}-{stamp}-{uuid.uuid4().hex[:8]}.jsonl"
+    target = output / f"{args.suite}-{args.config}-{stamp}-{uuid.uuid4().hex[:8]}.jsonl"
     config_path = Path(f"/app/config/{args.config}.toml")
-    code_hash = hashlib.sha256()
-    for source in sorted([*Path("/app/app").glob("*.py"), *Path("/app/domain_service").glob("*.py")]):
-        code_hash.update(str(source.relative_to("/app")).encode())
-        code_hash.update(source.read_bytes())
-    metadata = {"type": "metadata", "config": args.config, "config_sha256": hashlib.sha256(config_path.read_bytes()).hexdigest(),
+    metadata = {**asset_hashes(tomllib.loads(config_path.read_text())), "type": "metadata", "suite": args.suite, "config": args.config, "config_sha256": hashlib.sha256(config_path.read_bytes()).hexdigest(),
                 "corpus_sha256": hashlib.sha256(Path('/app/data/knowledge.jsonl').read_bytes()).hexdigest(),
                 "cases_sha256": hashlib.sha256(case_path.read_bytes()).hexdigest(),
                 "extra_cases_sha256": hashlib.sha256(extra_path.read_bytes()).hexdigest(), "embedding_model": MODEL,
                 "dependency_lock_sha256": hashlib.sha256(Path('/app/uv.lock').read_bytes()).hexdigest(),
                 "index_version": INDEX_VERSION, "model_override": os.getenv("OPENROUTER_MODEL") or None,
-                "code_version": os.getenv("CODE_VERSION", "unknown"), "app_sha256": code_hash.hexdigest(),
+                "code_version": os.getenv("CODE_VERSION", "unknown"), "app_sha256": source_hash(Path("/app")),
                 "repeats": args.repeats}
     template = db_name()
     created = False

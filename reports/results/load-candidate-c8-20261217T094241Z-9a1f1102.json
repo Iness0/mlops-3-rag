@@ -1,0 +1,331 @@
+{
+  "prompt_sha256": "691bfdab0b6d505b2368f1b0366fb9dc7cf8763e41f78b39841691eefb2879eb",
+  "embedding_config_sha256": "bfae684be406f0b7cc6def4854eef276b8960ccdb46eb78be6211e2cb9d8b7e2",
+  "config": "candidate",
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "app_sha256": "037feaff71a635e6dd1f1d350d44b5dbf885b6dd5eb466398182f88be5558fdd",
+  "config_sha256": "ff7cdfcaff872afa3ff47e34debd71cb57850254d80be8670162d2fb09fc45ba",
+  "model_override": null,
+  "index_version": "multilingual-minilm-384-chunk700-overlap100-v1",
+  "warmup": {
+    "case_id": "eval-01",
+    "user_id": "alice",
+    "ttft_ms": 6025.64,
+    "success": true,
+    "http_status": 200,
+    "request_id": "8fbdab72-cb0d-4e5e-8828-1124377ea62f",
+    "duration_ms": 7546.91
+  },
+  "mixture": [
+    "eval-01",
+    "eval-02",
+    "eval-07",
+    "eval-09"
+  ],
+  "summary": {
+    "concurrency": 8,
+    "requests": 30,
+    "successes": 10,
+    "errors": 20,
+    "ttft_p50_ms": 5991.12,
+    "ttft_p95_ms": 18422.19,
+    "duration_p50_ms": 9257.705,
+    "duration_p95_ms": 12499.78,
+    "elapsed_seconds": 38.606,
+    "requests_per_second": 0.7770806071874957,
+    "ttft_sample_size": 10,
+    "p95_note": "Small sample; p95 is uncertain."
+  },
+  "requests": [
+    {
+      "case_id": "eval-02",
+      "user_id": "alice",
+      "ttft_ms": 6149.42,
+      "success": true,
+      "http_status": 200,
+      "request_id": "527c82aa-69ce-421c-9f8e-585b7f37875d",
+      "duration_ms": 7630.87
+    },
+    {
+      "case_id": "eval-07",
+      "user_id": "boris",
+      "ttft_ms": 2659.58,
+      "success": true,
+      "http_status": 200,
+      "request_id": "e45f635a-1a11-4b96-aa7f-b86f1fb4a0a6",
+      "duration_ms": 3921.48
+    },
+    {
+      "case_id": "eval-09",
+      "user_id": "boris",
+      "ttft_ms": 1315.87,
+      "success": true,
+      "http_status": 200,
+      "request_id": "1b5d8684-abed-408a-b07a-598e74ee7ebc",
+      "duration_ms": 1322.02
+    },
+    {
+      "case_id": "eval-01",
+      "user_id": "alice",
+      "ttft_ms": 5907.53,
+      "success": true,
+      "http_status": 200,
+      "request_id": "a623fd15-1d08-48ac-93c2-b22f332e749c",
+      "duration_ms": 7227.21
+    },
+    {
+      "case_id": "eval-02",
+      "user_id": "alice",
+      "ttft_ms": 9881.35,
+      "success": true,
+      "http_status": 200,
+      "request_id": "14b3bb0e-9ccf-4227-9a0b-c8bd28c8c366",
+      "duration_ms": 11336.04
+    },
+    {
+      "case_id": "eval-07",
+      "user_id": "boris",
+      "ttft_ms": 3592.72,
+      "success": true,
+      "http_status": 200,
+      "request_id": "75ce7bef-25b7-43ae-ad52-0a810c345b4d",
+      "duration_ms": 4700.14
+    },
+    {
+      "case_id": "eval-09",
+      "user_id": "boris",
+      "ttft_ms": 5129.34,
+      "success": true,
+      "http_status": 200,
+      "request_id": "521e9340-bbc0-420e-8cf4-746ecb9f86eb",
+      "duration_ms": 5136.19
+    },
+    {
+      "case_id": "eval-01",
+      "user_id": "alice",
+      "ttft_ms": 18422.19,
+      "success": true,
+      "http_status": 200,
+      "request_id": "083783e4-f316-476d-b366-14d6d5392872",
+      "duration_ms": 20049.76
+    },
+    {
+      "case_id": "eval-02",
+      "user_id": "alice",
+      "ttft_ms": 11391.13,
+      "success": true,
+      "http_status": 200,
+      "request_id": "c0dd9bb1-5767-41bb-92cf-fd18aa552039",
+      "duration_ms": 12499.78
+    },
+    {
+      "case_id": "eval-07",
+      "user_id": "boris",
+      "ttft_ms": 6074.71,
+      "success": true,
+      "http_status": 200,
+      "request_id": "a4651cc5-ede9-43cb-b40a-a1be9a563873",
+      "duration_ms": 6839.06
+    },
+    {
+      "case_id": "eval-09",
+      "user_id": "boris",
+      "ttft_ms": null,
+      "success": false,
+      "http_status": 200,
+      "request_id": "7cd754bd-a2cb-420a-a685-46256369baeb",
+      "error": "Model provider returned HTTP 429",
+      "duration_ms": 10515.11
+    },
+    {
+      "case_id": "eval-01",
+      "user_id": "alice",
+      "ttft_ms": null,
+      "success": false,
+      "http_status": 200,
+      "request_id": "7dc60c10-b7fc-4418-9511-690b1b00122d",
+      "error": "Model provider returned HTTP 429",
+      "duration_ms": 10602.66
+    },
+    {
+      "case_id": "eval-02",
+      "user_id": "alice",
+      "ttft_ms": null,
+      "success": false,
+      "http_status": 200,
+      "request_id": "33a419d9-7f86-4b8a-9cb2-26876274e53a",
+      "error": "Model provider returned HTTP 429",
+      "duration_ms": 11283.52
+    },
+    {
+      "case_id": "eval-07",
+      "user_id": "boris",
+      "ttft_ms": null,
+      "success": false,
+      "http_status": 200,
+      "request_id": "218bf166-5d06-4510-ab20-92619226f000",
+      "error": "Model provider returned HTTP 429",
+      "duration_ms": 12017.39
+    },
+    {
+      "case_id": "eval-09",
+      "user_id": "boris",
+      "ttft_ms": null,
+      "success": false,
+      "http_status": 200,
+      "request_id": "0b451f45-d7bc-453e-81c0-79f040baa20b",
+      "error": "Model provider returned HTTP 429",
+      "duration_ms": 9492.05
+    },
+    {
+      "case_id": "eval-01",
+      "user_id": "alice",
+      "ttft_ms": null,
+      "success": false,
+      "http_status": 200,
+      "request_id": "7b298778-1cba-45c7-8eac-d2dfd3cc5341",
+      "error": "Model provider returned HTTP 429",
+      "duration_ms": 11931.02
+    },
+    {
+      "case_id": "eval-02",
+      "user_id": "alice",
+      "ttft_ms": null,
+      "success": false,
+      "http_status": 200,
+      "request_id": "af06a4ef-b899-4091-aa3c-45ca7a193573",
+      "error": "Model provider returned HTTP 429",
+      "duration_ms": 10329.14
+    },
+    {
+      "case_id": "eval-07",
+      "user_id": "boris",
+      "ttft_ms": null,
+      "success": false,
+      "http_status": 200,
+      "request_id": "b69b5652-394c-46f0-8180-83ad257f1c9e",
+      "error": "Model provider returned HTTP 429",
+      "duration_ms": 9569.51
+    },
+    {
+      "case_id": "eval-09",
+      "user_id": "boris",
+      "ttft_ms": null,
+      "success": false,
+      "http_status": 200,
+      "request_id": "e0111099-472b-4a5f-8274-58e68843b2a3",
+      "error": "Model provider returned HTTP 429",
+      "duration_ms": 9031.89
+    },
+    {
+      "case_id": "eval-01",
+      "user_id": "alice",
+      "ttft_ms": null,
+      "success": false,
+      "http_status": 200,
+      "request_id": "767a1d4f-388b-40ac-b511-2ce5af17bb0f",
+      "error": "Model provider returned HTTP 429",
+      "duration_ms": 9243.14
+    },
+    {
+      "case_id": "eval-02",
+      "user_id": "alice",
+      "ttft_ms": null,
+      "success": false,
+      "http_status": 200,
+      "request_id": "4b1d6297-df45-469c-a5b4-fe13ccd7f2c3",
+      "error": "Model provider returned HTTP 429",
+      "duration_ms": 9254.14
+    },
+    {
+      "case_id": "eval-07",
+      "user_id": "boris",
+      "ttft_ms": null,
+      "success": false,
+      "http_status": 200,
+      "request_id": "b179abb1-d01a-48ff-b740-866c430f3de3",
+      "error": "Model provider returned HTTP 429",
+      "duration_ms": 9261.27
+    },
+    {
+      "case_id": "eval-09",
+      "user_id": "boris",
+      "ttft_ms": null,
+      "success": false,
+      "http_status": 200,
+      "request_id": "c8aea914-78ca-4154-8292-5c03ace3c955",
+      "error": "Model provider returned HTTP 429",
+      "duration_ms": 9027.29
+    },
+    {
+      "case_id": "eval-01",
+      "user_id": "alice",
+      "ttft_ms": null,
+      "success": false,
+      "http_status": 200,
+      "request_id": "85a461e2-d90c-41e7-9f2a-08247e894eba",
+      "error": "Model provider returned HTTP 429",
+      "duration_ms": 8956.3
+    },
+    {
+      "case_id": "eval-02",
+      "user_id": "alice",
+      "ttft_ms": null,
+      "success": false,
+      "http_status": 200,
+      "request_id": "68250351-79d8-4b0e-bf22-397f01d3e8a1",
+      "error": "Model provider returned HTTP 429",
+      "duration_ms": 9184.16
+    },
+    {
+      "case_id": "eval-07",
+      "user_id": "boris",
+      "ttft_ms": null,
+      "success": false,
+      "http_status": 200,
+      "request_id": "99b5bbb1-14e9-4069-b04b-c0f98e7128a1",
+      "error": "Model provider returned HTTP 429",
+      "duration_ms": 9164.41
+    },
+    {
+      "case_id": "eval-09",
+      "user_id": "boris",
+      "ttft_ms": null,
+      "success": false,
+      "http_status": 200,
+      "request_id": "4df63108-0ff3-47a4-8715-62952e49a49f",
+      "error": "Model provider returned HTTP 429",
+      "duration_ms": 9262.11
+    },
+    {
+      "case_id": "eval-01",
+      "user_id": "alice",
+      "ttft_ms": null,
+      "success": false,
+      "http_status": 200,
+      "request_id": "5cd740cd-7094-4a67-bb04-b450d7d38113",
+      "error": "Model provider returned HTTP 429",
+      "duration_ms": 8948.57
+    },
+    {
+      "case_id": "eval-02",
+      "user_id": "alice",
+      "ttft_ms": null,
+      "success": false,
+      "http_status": 200,
+      "request_id": "7b0e4b8a-9b0b-4917-a996-2c8d4b753843",
+      "error": "Model provider returned HTTP 429",
+      "duration_ms": 9264.58
+    },
+    {
+      "case_id": "eval-07",
+      "user_id": "boris",
+      "ttft_ms": null,
+      "success": false,
+      "http_status": 200,
+      "request_id": "8178c0a2-5e4d-46d1-8740-b6820690a4dc",
+      "error": "Model provider returned HTTP 429",
+      "duration_ms": 9317.65
+    }
+  ]
+}

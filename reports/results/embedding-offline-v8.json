@@ -1,0 +1,7 @@
+{
+  "success": true,
+  "dimensions": 384,
+  "requests_transport_blocked": true,
+  "external_llm_key_present": false,
+  "verification": "Actual pinned TextEmbedding initialization and embed call with requests.sessions.Session.send replaced by a failing function; command returned 0."
+}

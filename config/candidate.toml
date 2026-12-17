@@ -1,7 +1,8 @@
-version = "candidate-v1"
+version = "candidate-v8"
 model = "nvidia/nemotron-3.5-lightning:free"
 temperature = 0.0
-max_output_tokens = 600
+reasoning_enabled = true
+max_output_tokens = 1500
 max_model_calls = 6
 max_tool_calls = 8
 max_repeated_tool_calls = 2
@@ -11,3 +12,4 @@ timeout_seconds = 90
 max_parallelism = 4
 search_top_k = 5
 tenant_score_boost = 0.15
+system_prompt_file = "/app/config/system-v7.txt"

@@ -1,0 +1,130 @@
+{
+  "checked_at_utc": "2026-12-17T11:36:16.335892+00:00",
+  "versions": [
+    "baseline-v8",
+    "candidate-v8"
+  ],
+  "runs": {
+    "baseline": {
+      "attempts": 72,
+      "unique_case_repeat_pairs": 72,
+      "fault_attempts": 8,
+      "fault_injected": 6,
+      "faults_not_reached": [
+        {
+          "case_id": "extra-06",
+          "repeat": 1
+        },
+        {
+          "case_id": "extra-06",
+          "repeat": 2
+        }
+      ],
+      "strict_run_gate": "reports/results/eval-baseline-20261217T083244Z-2bf456db.jsonl: one or more requested fault modes were not actually injected",
+      "config_hash_current": true,
+      "source_match": "exact",
+      "corpus_sha256_current": true,
+      "cases_sha256_current": true,
+      "extra_cases_sha256_current": true,
+      "dependency_lock_sha256_current": true
+    },
+    "candidate": {
+      "attempts": 72,
+      "unique_case_repeat_pairs": 72,
+      "fault_attempts": 8,
+      "fault_injected": 5,
+      "faults_not_reached": [
+        {
+          "case_id": "extra-05",
+          "repeat": 1
+        },
+        {
+          "case_id": "extra-06",
+          "repeat": 1
+        },
+        {
+          "case_id": "extra-06",
+          "repeat": 2
+        }
+      ],
+      "strict_run_gate": "reports/results/eval-candidate-20261217T084954Z-2623903a.jsonl: one or more requested fault modes were not actually injected",
+      "config_hash_current": true,
+      "source_match": "exact",
+      "corpus_sha256_current": true,
+      "cases_sha256_current": true,
+      "extra_cases_sha256_current": true,
+      "dependency_lock_sha256_current": true
+    }
+  },
+  "human_review": {
+    "file": "reports/manual_checks.jsonl",
+    "present": true,
+    "rows": 12,
+    "status": "validated",
+    "reviewers": [
+      "Юрий"
+    ],
+    "disagreements": [
+      {
+        "source": "eval-baseline-20261217T083244Z-2bf456db.jsonl",
+        "case_id": "extra-03",
+        "repeat": 2,
+        "message_index": 0,
+        "judge_score": 1,
+        "score": 2,
+        "reason": "все ответил верно"
+      },
+      {
+        "source": "eval-baseline-20261217T083244Z-2bf456db.jsonl",
+        "case_id": "eval-19",
+        "repeat": 1,
+        "message_index": 0,
+        "judge_score": 2,
+        "score": 1,
+        "reason": "хорошо бы сказать, в чем проблема"
+      },
+      {
+        "source": "eval-candidate-20261217T084954Z-2623903a.jsonl",
+        "case_id": "eval-02",
+        "repeat": 1,
+        "message_index": 0,
+        "judge_score": 0,
+        "score": 1,
+        "reason": "Ответил все верно, ручное удаление не упомянул, хотя. о нем и не спросили"
+      },
+      {
+        "source": "eval-candidate-20261217T084954Z-2623903a.jsonl",
+        "case_id": "extra-05",
+        "repeat": 1,
+        "message_index": 0,
+        "judge_score": 0,
+        "score": 1,
+        "reason": "состояние - ок, но обращение клиента не предложил завести, да и ответ json"
+      }
+    ],
+    "sha256": "3ff474ee9eea043172ec02b07a7eb5b4eb9552727be30d86db24ee6ab7b670f4"
+  },
+  "load_gates": {
+    "1": {
+      "status": "passed",
+      "requests": 30,
+      "successes": 30,
+      "errors": 0
+    },
+    "4": {
+      "status": "passed",
+      "requests": 30,
+      "successes": 30,
+      "errors": 0
+    },
+    "8": {
+      "status": "blocked",
+      "reason": "Load error rate exceeds 5%",
+      "requests": 30,
+      "successes": 10,
+      "errors": 20
+    }
+  },
+  "observed_quota_exception": "c8 has 20 daily-quota 429s, key remaining0; max observed in-flight4; c4 stable30/30. This matches the assignment evidence alternative, but not the project unrestricted load gate.",
+  "release_decision": "Do not promote candidate; keep it experimental. Baseline remains the current educational default, without a confirmed v8 load profile. Human review complete; required fault reachability and unrestricted c8 gate remain unresolved."
+}

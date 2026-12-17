@@ -1,0 +1,1 @@
+{"scenario": "cancel", "provider": "mock transport, no LLM call", "simulated_provider_calls": 1, "final_state": "cancelled", "events": [{"type": "status", "data": {"request_id": "55363539-dbd3-446e-b17a-178118caf658", "state": "running"}}, {"type": "text", "data": {"text": "Первый фрагмент."}}]}

@@ -1,0 +1,311 @@
+{
+  "prompt_sha256": "691bfdab0b6d505b2368f1b0366fb9dc7cf8763e41f78b39841691eefb2879eb",
+  "embedding_config_sha256": "bfae684be406f0b7cc6def4854eef276b8960ccdb46eb78be6211e2cb9d8b7e2",
+  "config": "candidate",
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "app_sha256": "037feaff71a635e6dd1f1d350d44b5dbf885b6dd5eb466398182f88be5558fdd",
+  "config_sha256": "ff7cdfcaff872afa3ff47e34debd71cb57850254d80be8670162d2fb09fc45ba",
+  "model_override": null,
+  "index_version": "multilingual-minilm-384-chunk700-overlap100-v1",
+  "warmup": {
+    "case_id": "eval-01",
+    "user_id": "alice",
+    "ttft_ms": 6280.22,
+    "success": true,
+    "http_status": 200,
+    "request_id": "5ebdcf37-ea68-4247-9797-1364243534d4",
+    "duration_ms": 10010.83
+  },
+  "mixture": [
+    "eval-01",
+    "eval-02",
+    "eval-07",
+    "eval-09"
+  ],
+  "summary": {
+    "concurrency": 1,
+    "requests": 30,
+    "successes": 30,
+    "errors": 0,
+    "ttft_p50_ms": 3259.93,
+    "ttft_p95_ms": 8202.98,
+    "duration_p50_ms": 4312.27,
+    "duration_p95_ms": 9578.29,
+    "elapsed_seconds": 144.119,
+    "requests_per_second": 0.20816174868859655,
+    "ttft_sample_size": 30,
+    "p95_note": "Small sample; p95 is uncertain."
+  },
+  "requests": [
+    {
+      "case_id": "eval-02",
+      "user_id": "alice",
+      "ttft_ms": 3197.37,
+      "success": true,
+      "http_status": 200,
+      "request_id": "edc044d2-4904-463e-a56f-c8ac85622e06",
+      "duration_ms": 4020.86
+    },
+    {
+      "case_id": "eval-07",
+      "user_id": "boris",
+      "ttft_ms": 1948.21,
+      "success": true,
+      "http_status": 200,
+      "request_id": "f12322c8-e659-42b4-a12f-202275580686",
+      "duration_ms": 2596.5
+    },
+    {
+      "case_id": "eval-09",
+      "user_id": "boris",
+      "ttft_ms": 1792.0,
+      "success": true,
+      "http_status": 200,
+      "request_id": "1abde841-c7c9-4b36-a1db-8f957d73b2e4",
+      "duration_ms": 1795.45
+    },
+    {
+      "case_id": "eval-01",
+      "user_id": "alice",
+      "ttft_ms": 4887.74,
+      "success": true,
+      "http_status": 200,
+      "request_id": "8cc13b68-25c1-4ccf-90ab-5941129193c3",
+      "duration_ms": 7142.68
+    },
+    {
+      "case_id": "eval-02",
+      "user_id": "alice",
+      "ttft_ms": 4376.41,
+      "success": true,
+      "http_status": 200,
+      "request_id": "80b33a69-8cbb-4df4-a799-107ac7e13415",
+      "duration_ms": 5375.54
+    },
+    {
+      "case_id": "eval-07",
+      "user_id": "boris",
+      "ttft_ms": 2276.97,
+      "success": true,
+      "http_status": 200,
+      "request_id": "2bbde36c-63d8-4d7d-b829-c967e0f0b3d7",
+      "duration_ms": 3093.22
+    },
+    {
+      "case_id": "eval-09",
+      "user_id": "boris",
+      "ttft_ms": 1241.59,
+      "success": true,
+      "http_status": 200,
+      "request_id": "5c2ef389-9f91-48b7-a7b1-2323a0e86c69",
+      "duration_ms": 1245.33
+    },
+    {
+      "case_id": "eval-01",
+      "user_id": "alice",
+      "ttft_ms": 4856.07,
+      "success": true,
+      "http_status": 200,
+      "request_id": "b2ba7c3c-7cd5-401a-81f3-bc4d531ec68e",
+      "duration_ms": 6039.07
+    },
+    {
+      "case_id": "eval-02",
+      "user_id": "alice",
+      "ttft_ms": 4605.84,
+      "success": true,
+      "http_status": 200,
+      "request_id": "536c85f6-ee79-4b47-b7ca-1a361d0dba60",
+      "duration_ms": 5953.0
+    },
+    {
+      "case_id": "eval-07",
+      "user_id": "boris",
+      "ttft_ms": 2474.15,
+      "success": true,
+      "http_status": 200,
+      "request_id": "d7948545-4fed-4f6e-b399-93abdbadfc34",
+      "duration_ms": 3651.15
+    },
+    {
+      "case_id": "eval-09",
+      "user_id": "boris",
+      "ttft_ms": 1196.02,
+      "success": true,
+      "http_status": 200,
+      "request_id": "6230c6b7-6511-4a7f-af48-9e65c6a43df8",
+      "duration_ms": 1200.42
+    },
+    {
+      "case_id": "eval-01",
+      "user_id": "alice",
+      "ttft_ms": 6467.28,
+      "success": true,
+      "http_status": 200,
+      "request_id": "071113fb-d1e7-42dc-9ee7-7055746720cc",
+      "duration_ms": 7924.39
+    },
+    {
+      "case_id": "eval-02",
+      "user_id": "alice",
+      "ttft_ms": 5374.27,
+      "success": true,
+      "http_status": 200,
+      "request_id": "bf3b470b-51d1-4548-b99e-94895482ef62",
+      "duration_ms": 6960.86
+    },
+    {
+      "case_id": "eval-07",
+      "user_id": "boris",
+      "ttft_ms": 2279.05,
+      "success": true,
+      "http_status": 200,
+      "request_id": "c9e578ad-b886-4dd1-9d0d-1498eb1b90e1",
+      "duration_ms": 4009.1
+    },
+    {
+      "case_id": "eval-09",
+      "user_id": "boris",
+      "ttft_ms": 1650.46,
+      "success": true,
+      "http_status": 200,
+      "request_id": "ca0f61ff-f635-4c25-9d0e-c60b36202338",
+      "duration_ms": 1655.23
+    },
+    {
+      "case_id": "eval-01",
+      "user_id": "alice",
+      "ttft_ms": 6342.62,
+      "success": true,
+      "http_status": 200,
+      "request_id": "5d817095-a96b-4f0a-9f27-7acaec7e5ea3",
+      "duration_ms": 7972.09
+    },
+    {
+      "case_id": "eval-02",
+      "user_id": "alice",
+      "ttft_ms": 8202.98,
+      "success": true,
+      "http_status": 200,
+      "request_id": "168c2742-d7a9-4c01-8f07-664fd6e7e4df",
+      "duration_ms": 9578.29
+    },
+    {
+      "case_id": "eval-07",
+      "user_id": "boris",
+      "ttft_ms": 2236.93,
+      "success": true,
+      "http_status": 200,
+      "request_id": "5911d53a-df17-46dd-989a-37b98a2629e3",
+      "duration_ms": 3623.81
+    },
+    {
+      "case_id": "eval-09",
+      "user_id": "boris",
+      "ttft_ms": 3271.68,
+      "success": true,
+      "http_status": 200,
+      "request_id": "a9e4d791-4a3b-408b-af85-a2c528350d80",
+      "duration_ms": 3277.9
+    },
+    {
+      "case_id": "eval-01",
+      "user_id": "alice",
+      "ttft_ms": 4259.04,
+      "success": true,
+      "http_status": 200,
+      "request_id": "b6b6ad7a-0558-4397-ba3b-4dceeab69b1e",
+      "duration_ms": 8416.45
+    },
+    {
+      "case_id": "eval-02",
+      "user_id": "alice",
+      "ttft_ms": 8613.97,
+      "success": true,
+      "http_status": 200,
+      "request_id": "388553c6-2b81-4972-819d-8c60af650b45",
+      "duration_ms": 10084.01
+    },
+    {
+      "case_id": "eval-07",
+      "user_id": "boris",
+      "ttft_ms": 3159.85,
+      "success": true,
+      "http_status": 200,
+      "request_id": "179aa158-51be-4b4b-98c1-600ce766c251",
+      "duration_ms": 4475.89
+    },
+    {
+      "case_id": "eval-09",
+      "user_id": "boris",
+      "ttft_ms": 1343.4,
+      "success": true,
+      "http_status": 200,
+      "request_id": "4db8bebb-5333-405e-b8af-efd89395d3aa",
+      "duration_ms": 1350.45
+    },
+    {
+      "case_id": "eval-01",
+      "user_id": "alice",
+      "ttft_ms": 4278.04,
+      "success": true,
+      "http_status": 200,
+      "request_id": "5a7e85f5-8839-4a89-8363-d0339c8dbad2",
+      "duration_ms": 5984.47
+    },
+    {
+      "case_id": "eval-02",
+      "user_id": "alice",
+      "ttft_ms": 4362.68,
+      "success": true,
+      "http_status": 200,
+      "request_id": "4ecfd085-156f-49d9-93af-9324fedaecae",
+      "duration_ms": 5962.24
+    },
+    {
+      "case_id": "eval-07",
+      "user_id": "boris",
+      "ttft_ms": 4341.71,
+      "success": true,
+      "http_status": 200,
+      "request_id": "f4fc11bb-61f2-43ac-9710-b274aab0cf7f",
+      "duration_ms": 5299.59
+    },
+    {
+      "case_id": "eval-09",
+      "user_id": "boris",
+      "ttft_ms": 1266.58,
+      "success": true,
+      "http_status": 200,
+      "request_id": "565b6857-ec8b-4832-96ca-f9763fda66a6",
+      "duration_ms": 1270.95
+    },
+    {
+      "case_id": "eval-01",
+      "user_id": "alice",
+      "ttft_ms": 4986.4,
+      "success": true,
+      "http_status": 200,
+      "request_id": "a10f084c-01d7-4eda-b863-8c2146ec1e36",
+      "duration_ms": 7000.25
+    },
+    {
+      "case_id": "eval-02",
+      "user_id": "alice",
+      "ttft_ms": 3248.18,
+      "success": true,
+      "http_status": 200,
+      "request_id": "99b60703-cda3-427b-95fc-a2c7d8244952",
+      "duration_ms": 4148.65
+    },
+    {
+      "case_id": "eval-07",
+      "user_id": "boris",
+      "ttft_ms": 2023.41,
+      "success": true,
+      "http_status": 200,
+      "request_id": "e5a43525-8e8a-4b41-b906-3c8f9e8d43fc",
+      "duration_ms": 3005.89
+    }
+  ]
+}

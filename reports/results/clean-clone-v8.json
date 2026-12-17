@@ -1,0 +1,19 @@
+{
+  "project": "nimbus-clean-08509913",
+  "initial_state": "fresh volumes, synthetic tokens, empty LLM key; only host ports changed",
+  "success": true,
+  "counts_before": {
+    "knowledge_documents": 27,
+    "knowledge_chunks": 27,
+    "tickets": 4
+  },
+  "counts_after": {
+    "knowledge_documents": 27,
+    "knowledge_chunks": 27,
+    "tickets": 4
+  },
+  "memory_preserved": true,
+  "history_preserved": true,
+  "confirmation_replayed": true,
+  "ticket_id": "T-aa68f56d8c7e4058bf43770c606a7d55"
+}

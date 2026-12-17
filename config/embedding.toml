@@ -1,0 +1,10 @@
+model = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+repository = "qdrant/paraphrase-multilingual-MiniLM-L12-v2-onnx-Q"
+revision = "faf4aa4225822f3bc6376869cb1164e8e3feedd0"
+model_file = "model_optimized.onnx"
+model_sha256 = "634d0f66c29dc934c8fa72b8a4fe91dd4d420a22f1d82a241058d4316e659a99"
+files = ["model_optimized.onnx", "config.json", "tokenizer.json", "tokenizer_config.json", "special_tokens_map.json"]
+threads = 2
+chunk_size = 700
+chunk_overlap = 100
+index_version = "multilingual-minilm-384-chunk700-overlap100-v1"

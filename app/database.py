@@ -1,74 +1,55 @@
 import os
+from contextlib import contextmanager
+from threading import Lock
 
-import psycopg
+from sqlalchemy import DDL, URL, create_engine, func, inspect, select
+
+from app.ddl import AddColumn
+from app.schema import metadata
+
+_engines = {}
+_engine_lock = Lock()
 
 
-def connect():
-    return psycopg.connect(
-        host=os.getenv("PGHOST", "postgres"),
-        port=int(os.getenv("PGPORT", "5432")),
-        dbname=os.getenv("PGDATABASE", "nimbusdesk"),
-        user=os.getenv("PGUSER", "nimbusdesk"),
-        password=os.getenv("PGPASSWORD", ""),
-    )
+def database_url(database=None):
+    return URL.create("postgresql+psycopg", host=os.getenv("PGHOST", "postgres"),
+        port=int(os.getenv("PGPORT", "5432")), database=database or os.getenv("PGDATABASE", "nimbusdesk"),
+        username=os.getenv("PGUSER", "nimbusdesk"), password=os.getenv("PGPASSWORD", ""))
+
+
+def engine(database=None):
+    url = database_url(database)
+    with _engine_lock:
+        if url not in _engines:
+            _engines[url] = create_engine(url, pool_size=4, max_overflow=0, pool_timeout=5,
+                pool_pre_ping=True, connect_args={"connect_timeout":5,
+                    "options":"-c statement_timeout=15000 -c lock_timeout=5000"})
+        return _engines[url]
+
+
+@contextmanager
+def connect(database=None):
+    with engine(database).begin() as connection:
+        yield connection
+
+
+def dispose_database(database):
+    with _engine_lock:
+        existing = _engines.pop(database_url(database), None)
+    if existing is not None:
+        existing.dispose()
 
 
 def initialize(connection):
-    connection.execute("CREATE EXTENSION IF NOT EXISTS vector")
-    connection.execute("""
-        CREATE TABLE IF NOT EXISTS conversations (
-            id UUID PRIMARY KEY, user_id TEXT NOT NULL, tenant_id TEXT NOT NULL,
-            created_at TIMESTAMPTZ NOT NULL DEFAULT now()
-        );
-        CREATE TABLE IF NOT EXISTS messages (
-            id UUID PRIMARY KEY, conversation_id UUID NOT NULL REFERENCES conversations(id),
-            role TEXT NOT NULL CHECK (role IN ('user', 'assistant')),
-            content TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now()
-        );
-        ALTER TABLE messages ADD COLUMN IF NOT EXISTS sequence BIGSERIAL;
-        CREATE TABLE IF NOT EXISTS requests (
-            id UUID PRIMARY KEY, conversation_id UUID NOT NULL REFERENCES conversations(id),
-            user_id TEXT NOT NULL, idempotency_key TEXT NOT NULL, input_hash TEXT NOT NULL,
-            state TEXT NOT NULL CHECK (state IN ('running', 'completed', 'cancelled', 'failed')),
-            config_version TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-            UNIQUE (user_id, idempotency_key)
-        );
-        ALTER TABLE requests ADD COLUMN IF NOT EXISTS user_text TEXT;
-        ALTER TABLE requests ADD COLUMN IF NOT EXISTS response TEXT;
-        ALTER TABLE requests ADD COLUMN IF NOT EXISTS error TEXT;
-        CREATE UNIQUE INDEX IF NOT EXISTS one_running_request_per_conversation
-            ON requests (conversation_id) WHERE state = 'running';
-        CREATE TABLE IF NOT EXISTS ticket_proposals (
-            id UUID PRIMARY KEY, user_id TEXT NOT NULL, tenant_id TEXT NOT NULL,
-            conversation_id UUID NOT NULL REFERENCES conversations(id),
-            service_id TEXT NOT NULL, subject TEXT NOT NULL, description TEXT NOT NULL,
-            priority TEXT NOT NULL, ticket_json JSONB,
-            created_at TIMESTAMPTZ NOT NULL DEFAULT now()
-        );
-        ALTER TABLE ticket_proposals ADD COLUMN IF NOT EXISTS superseded BOOLEAN NOT NULL DEFAULT false;
-        CREATE TABLE IF NOT EXISTS memories (
-            id UUID PRIMARY KEY, user_id TEXT NOT NULL, tenant_id TEXT NOT NULL,
-            content TEXT NOT NULL, version INTEGER NOT NULL, deleted BOOLEAN NOT NULL DEFAULT false,
-            updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
-        );
-        CREATE TABLE IF NOT EXISTS memory_vectors (
-            memory_id UUID NOT NULL REFERENCES memories(id), version INTEGER NOT NULL,
-            embedding vector(384) NOT NULL, PRIMARY KEY (memory_id, version)
-        );
-        CREATE TABLE IF NOT EXISTS knowledge_documents (
-            document_id TEXT NOT NULL, version INTEGER NOT NULL, title TEXT NOT NULL,
-            content_hash TEXT NOT NULL, scope TEXT NOT NULL, tenant_id TEXT,
-            status TEXT NOT NULL CHECK (status IN ('current', 'obsolete')),
-            PRIMARY KEY (document_id, version)
-        );
-        ALTER TABLE knowledge_documents ADD COLUMN IF NOT EXISTS source_kind TEXT NOT NULL DEFAULT 'unknown';
-        ALTER TABLE knowledge_documents ALTER COLUMN source_kind SET DEFAULT 'unknown';
-        CREATE UNIQUE INDEX IF NOT EXISTS one_current_document
-            ON knowledge_documents (document_id) WHERE status = 'current';
-        CREATE TABLE IF NOT EXISTS knowledge_chunks (
-            document_id TEXT NOT NULL, version INTEGER NOT NULL, chunk_id INTEGER NOT NULL,
-            content TEXT NOT NULL, model TEXT NOT NULL, embedding vector(384) NOT NULL,
-            PRIMARY KEY (document_id, version, chunk_id),
-            FOREIGN KEY (document_id, version) REFERENCES knowledge_documents(document_id, version)
-        );
-    """)
+    connection.execute(select(func.pg_advisory_xact_lock(28121992)))
+    connection.execute(DDL("CREATE EXTENSION IF NOT EXISTS vector"))
+    metadata.create_all(connection)
+    # Additive upgrade of databases created by earlier homework versions.
+    inspector = inspect(connection)
+    for table in metadata.sorted_tables:
+        existing = {column["name"] for column in inspector.get_columns(table.name)}
+        for column in table.columns:
+            if column.name not in existing:
+                connection.execute(AddColumn(table, column))
+        for index in table.indexes:
+            index.create(connection, checkfirst=True)

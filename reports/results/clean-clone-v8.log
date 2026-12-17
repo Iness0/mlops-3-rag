@@ -1,0 +1,265 @@
+
+COMMAND: docker compose --project-name nimbus-clean-08509913 up --build -d --wait --wait-timeout 120
+#1 [domain internal] load build definition from Dockerfile
+#1 transferring dockerfile: 539B done
+#1 DONE 0.0s
+
+#2 [domain internal] load .dockerignore
+#2 transferring context: 160B done
+#2 DONE 0.0s
+
+#3 [domain internal] load metadata for docker.io/library/python:3.12.8-slim
+#3 DONE 1.1s
+
+#4 [domain stage-0 1/9] FROM docker.io/library/python:3.12.8-slim@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0
+#4 DONE 0.0s
+
+#5 [domain internal] load build context
+#5 transferring context: 279.43kB 0.0s done
+#5 DONE 0.0s
+
+#6 [domain stage-0 3/9] RUN pip install --no-cache-dir --timeout 120 --retries 5 uv==0.12.18
+#6 CACHED
+
+#7 [domain stage-0 2/9] WORKDIR /app
+#7 CACHED
+
+#8 [domain stage-0 4/9] COPY pyproject.toml uv.lock ./
+#8 CACHED
+
+#9 [domain stage-0 5/9] RUN --mount=type=cache,target=/root/.cache/uv uv sync --locked
+#9 CACHED
+
+#10 [domain stage-0 6/9] COPY app ./app
+#10 DONE 0.0s
+
+#11 [domain stage-0 7/9] COPY domain_service ./domain_service
+#11 DONE 0.0s
+
+#12 [domain stage-0 8/9] COPY data ./data
+#12 DONE 0.0s
+
+#13 [domain stage-0 9/9] COPY config ./config
+#13 DONE 0.0s
+
+#14 [domain] exporting to image
+#14 exporting layers 0.0s done
+#14 writing image sha256:9ec9db8ae193165a120cbe10d6437c7264a51f8d2a0356ac7aeacdb92a14a725 done
+#14 naming to docker.io/library/nimbus-clean-08509913-domain done
+#14 DONE 0.0s
+
+#15 [agent internal] load build definition from Dockerfile
+#15 transferring dockerfile: 539B done
+#15 DONE 0.0s
+
+#16 [agent internal] load .dockerignore
+#16 transferring context: 160B done
+#16 DONE 0.0s
+
+#3 [agent internal] load metadata for docker.io/library/python:3.12.8-slim
+#3 DONE 1.6s
+
+#4 [agent stage-0 1/9] FROM docker.io/library/python:3.12.8-slim@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0
+#4 DONE 0.0s
+
+#17 [agent internal] load build context
+#17 transferring context: 3.15kB done
+#17 DONE 0.0s
+
+#18 [agent stage-0 5/9] RUN --mount=type=cache,target=/root/.cache/uv uv sync --locked
+#18 CACHED
+
+#19 [agent stage-0 6/9] COPY app ./app
+#19 CACHED
+
+#20 [agent stage-0 4/9] COPY pyproject.toml uv.lock ./
+#20 CACHED
+
+#6 [agent stage-0 3/9] RUN pip install --no-cache-dir --timeout 120 --retries 5 uv==0.12.18
+#6 CACHED
+
+#21 [agent stage-0 8/9] COPY data ./data
+#21 CACHED
+
+#7 [agent stage-0 2/9] WORKDIR /app
+#7 CACHED
+
+#22 [agent stage-0 7/9] COPY domain_service ./domain_service
+#22 CACHED
+
+#23 [agent stage-0 9/9] COPY config ./config
+#23 CACHED
+
+#24 [agent] exporting to image
+#24 exporting layers done
+#24 writing image sha256:899286916e455012f89ed95b91d6605d43f365b22b0826c41c982323cbab229e done
+#24 naming to docker.io/library/nimbus-clean-08509913-agent done
+#24 DONE 0.0s
+ Network nimbus-clean-08509913_default  Creating
+ Network nimbus-clean-08509913_default  Created
+ Volume "nimbus-clean-08509913_domain_data"  Creating
+ Volume "nimbus-clean-08509913_domain_data"  Created
+ Volume "nimbus-clean-08509913_postgres_data"  Creating
+ Volume "nimbus-clean-08509913_postgres_data"  Created
+ Volume "nimbus-clean-08509913_model_data"  Creating
+ Volume "nimbus-clean-08509913_model_data"  Created
+ Container nimbus-clean-08509913-postgres-1  Creating
+ Container nimbus-clean-08509913-jaeger-1  Creating
+ Container nimbus-clean-08509913-domain-1  Creating
+ Container nimbus-clean-08509913-postgres-1  Created
+ Container nimbus-clean-08509913-domain-1  Created
+ Container nimbus-clean-08509913-agent-1  Creating
+ Container nimbus-clean-08509913-jaeger-1  Created
+ Container nimbus-clean-08509913-agent-1  Created
+ Container nimbus-clean-08509913-jaeger-1  Starting
+ Container nimbus-clean-08509913-domain-1  Starting
+ Container nimbus-clean-08509913-postgres-1  Starting
+ Container nimbus-clean-08509913-domain-1  Started
+ Container nimbus-clean-08509913-postgres-1  Started
+ Container nimbus-clean-08509913-domain-1  Waiting
+ Container nimbus-clean-08509913-postgres-1  Waiting
+ Container nimbus-clean-08509913-jaeger-1  Started
+ Container nimbus-clean-08509913-domain-1  Healthy
+ Container nimbus-clean-08509913-postgres-1  Healthy
+ Container nimbus-clean-08509913-agent-1  Starting
+ Container nimbus-clean-08509913-agent-1  Started
+ Container nimbus-clean-08509913-jaeger-1  Waiting
+ Container nimbus-clean-08509913-agent-1  Waiting
+ Container nimbus-clean-08509913-domain-1  Waiting
+ Container nimbus-clean-08509913-postgres-1  Waiting
+ Container nimbus-clean-08509913-domain-1  Healthy
+ Container nimbus-clean-08509913-jaeger-1  Healthy
+ Container nimbus-clean-08509913-postgres-1  Healthy
+ Container nimbus-clean-08509913-agent-1  Healthy
+
+COMMAND: docker compose --project-name nimbus-clean-08509913 exec -T agent python -m app.knowledge
+Indexed 27 document versions (multilingual-minilm-384-chunk700-overlap100-v1).
+
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]
+Fetching 5 files:  20%|██        | 1/5 [00:01<00:05,  1.37s/it]
+Fetching 5 files:  80%|████████  | 4/5 [00:06<00:01,  1.72s/it]
+Fetching 5 files:  80%|████████  | 4/5 [00:20<00:05,  5.00s/it]
+Fetching 5 files: 100%|██████████| 5/5 [00:37<00:00,  7.44s/it]
+Fetching 5 files: 100%|██████████| 5/5 [00:37<00:00,  7.44s/it]
+/app/app/knowledge.py:58: UserWarning: The model sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 now uses mean pooling instead of CLS embedding. In order to preserve the previous behaviour, consider either pinning fastembed version to 0.5.1 or using `add_custom_model` functionality.
+  return TextEmbedding(model_name=MODEL, cache_dir=cache, threads=settings['threads'],
+
+COMMAND: docker compose --project-name nimbus-clean-08509913 exec -T agent python -
+{"proposal_id": "32c1453f-43a7-47d0-81fd-c3b9d6a2f344", "service_id": "search", "subject": "Clean restart check", "description": "Synthetic check", "priority": "normal", "status": "awaiting_confirmation"}
+
+COMMAND: docker compose --project-name nimbus-clean-08509913 exec -T agent python -
+{"knowledge_documents": 27, "knowledge_chunks": 27}
+
+COMMAND: docker compose --project-name nimbus-clean-08509913 exec -T domain python -
+4
+
+COMMAND: docker compose --project-name nimbus-clean-08509913 exec -T domain python -m domain_service.seed
+Domain fixtures loaded; existing records retained.
+
+COMMAND: docker compose --project-name nimbus-clean-08509913 exec -T agent python -m app.knowledge
+Indexed 27 document versions (multilingual-minilm-384-chunk700-overlap100-v1).
+/app/app/knowledge.py:58: UserWarning: The model sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 now uses mean pooling instead of CLS embedding. In order to preserve the previous behaviour, consider either pinning fastembed version to 0.5.1 or using `add_custom_model` functionality.
+  return TextEmbedding(model_name=MODEL, cache_dir=cache, threads=settings['threads'],
+
+COMMAND: docker compose --project-name nimbus-clean-08509913 exec -T agent python -
+{"knowledge_documents": 27, "knowledge_chunks": 27}
+
+COMMAND: docker compose --project-name nimbus-clean-08509913 exec -T domain python -
+4
+
+COMMAND: docker compose --project-name nimbus-clean-08509913 down
+ Container nimbus-clean-08509913-agent-1  Stopping
+ Container nimbus-clean-08509913-jaeger-1  Stopping
+ Container nimbus-clean-08509913-jaeger-1  Stopped
+ Container nimbus-clean-08509913-jaeger-1  Removing
+ Container nimbus-clean-08509913-jaeger-1  Removed
+ Container nimbus-clean-08509913-agent-1  Stopped
+ Container nimbus-clean-08509913-agent-1  Removing
+ Container nimbus-clean-08509913-agent-1  Removed
+ Container nimbus-clean-08509913-postgres-1  Stopping
+ Container nimbus-clean-08509913-domain-1  Stopping
+ Container nimbus-clean-08509913-postgres-1  Stopped
+ Container nimbus-clean-08509913-postgres-1  Removing
+ Container nimbus-clean-08509913-postgres-1  Removed
+ Container nimbus-clean-08509913-domain-1  Stopped
+ Container nimbus-clean-08509913-domain-1  Removing
+ Container nimbus-clean-08509913-domain-1  Removed
+ Network nimbus-clean-08509913_default  Removing
+ Network nimbus-clean-08509913_default  Removed
+
+COMMAND: docker compose --project-name nimbus-clean-08509913 up -d --wait --wait-timeout 120
+ Network nimbus-clean-08509913_default  Creating
+ Network nimbus-clean-08509913_default  Created
+ Container nimbus-clean-08509913-postgres-1  Creating
+ Container nimbus-clean-08509913-jaeger-1  Creating
+ Container nimbus-clean-08509913-domain-1  Creating
+ Container nimbus-clean-08509913-jaeger-1  Created
+ Container nimbus-clean-08509913-domain-1  Created
+ Container nimbus-clean-08509913-postgres-1  Created
+ Container nimbus-clean-08509913-agent-1  Creating
+ Container nimbus-clean-08509913-agent-1  Created
+ Container nimbus-clean-08509913-jaeger-1  Starting
+ Container nimbus-clean-08509913-domain-1  Starting
+ Container nimbus-clean-08509913-postgres-1  Starting
+ Container nimbus-clean-08509913-domain-1  Started
+ Container nimbus-clean-08509913-postgres-1  Started
+ Container nimbus-clean-08509913-postgres-1  Waiting
+ Container nimbus-clean-08509913-domain-1  Waiting
+ Container nimbus-clean-08509913-jaeger-1  Started
+ Container nimbus-clean-08509913-domain-1  Healthy
+ Container nimbus-clean-08509913-postgres-1  Healthy
+ Container nimbus-clean-08509913-agent-1  Starting
+ Container nimbus-clean-08509913-agent-1  Started
+ Container nimbus-clean-08509913-agent-1  Waiting
+ Container nimbus-clean-08509913-domain-1  Waiting
+ Container nimbus-clean-08509913-postgres-1  Waiting
+ Container nimbus-clean-08509913-jaeger-1  Waiting
+ Container nimbus-clean-08509913-postgres-1  Healthy
+ Container nimbus-clean-08509913-domain-1  Healthy
+ Container nimbus-clean-08509913-jaeger-1  Healthy
+ Container nimbus-clean-08509913-agent-1  Healthy
+
+COMMAND: docker compose --project-name nimbus-clean-08509913 exec -T agent python -
+{"knowledge_documents": 27, "knowledge_chunks": 27}
+
+COMMAND: docker compose --project-name nimbus-clean-08509913 exec -T domain python -
+4
+
+COMMAND: docker compose --project-name nimbus-clean-08509913 exec -T agent python -m app.health --skip-llm
+postgres/pgvector: available
+agent: available
+domain: available
+jaeger: available
+LLM: skipped by request
+
+COMMAND: docker compose --project-name nimbus-clean-08509913 exec -T agent python -
+{"knowledge_documents": 27, "knowledge_chunks": 27}
+
+COMMAND: docker compose --project-name nimbus-clean-08509913 exec -T domain python -
+4
+
+COMMAND: docker compose --project-name nimbus-clean-08509913 down --volumes --remove-orphans
+ Container nimbus-clean-08509913-agent-1  Stopping
+ Container nimbus-clean-08509913-jaeger-1  Stopping
+ Container nimbus-clean-08509913-agent-1  Stopped
+ Container nimbus-clean-08509913-agent-1  Removing
+ Container nimbus-clean-08509913-agent-1  Removed
+ Container nimbus-clean-08509913-postgres-1  Stopping
+ Container nimbus-clean-08509913-domain-1  Stopping
+ Container nimbus-clean-08509913-postgres-1  Stopped
+ Container nimbus-clean-08509913-postgres-1  Removing
+ Container nimbus-clean-08509913-postgres-1  Removed
+ Container nimbus-clean-08509913-domain-1  Stopped
+ Container nimbus-clean-08509913-domain-1  Removing
+ Container nimbus-clean-08509913-domain-1  Removed
+ Container nimbus-clean-08509913-jaeger-1  Stopped
+ Container nimbus-clean-08509913-jaeger-1  Removing
+ Container nimbus-clean-08509913-jaeger-1  Removed
+ Volume nimbus-clean-08509913_model_data  Removing
+ Volume nimbus-clean-08509913_domain_data  Removing
+ Volume nimbus-clean-08509913_postgres_data  Removing
+ Volume nimbus-clean-08509913_domain_data  Removed
+ Network nimbus-clean-08509913_default  Removing
+ Volume nimbus-clean-08509913_model_data  Removed
+ Network nimbus-clean-08509913_default  Removed
+ Volume nimbus-clean-08509913_postgres_data  Removed

@@ -25,13 +25,15 @@ def main():
     records = []
     for request in load["requests"]:
         spans = by_request.get(request.get("request_id"))
-        if not spans:
+        if spans is None:
             records.append({"request_id": request.get("request_id"), "status": "trace unavailable"})
             continue
         complete_cost = all("llm.cost.usd" in span for span in spans)
         complete_tokens = all("llm.usage.prompt_tokens" in span and "llm.usage.completion_tokens" in span for span in spans)
         records.append({"request_id": request["request_id"], "status": "complete" if complete_cost and complete_tokens else "partial",
                         "model_calls": len(spans),
+                        "provider_requests": sum(1 + span["llm.retries"] for span in spans)
+                            if all("llm.retries" in span for span in spans) else None,
                         "prompt_tokens": sum(span.get("llm.usage.prompt_tokens", 0) for span in spans) if complete_tokens else None,
                         "completion_tokens": sum(span.get("llm.usage.completion_tokens", 0) for span in spans) if complete_tokens else None,
                         "cost_usd": sum(span.get("llm.cost.usd", 0) for span in spans) if complete_cost else None})

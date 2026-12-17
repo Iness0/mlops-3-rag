@@ -1,0 +1,13 @@
+{
+  "checked_at_utc": "2026-12-17T10:12:06.101037+00:00",
+  "architecture": "aarch64",
+  "cpus": 5,
+  "memory_bytes": 8232828928,
+  "docker_server": "24.0.2",
+  "images": {
+    "agent": "sha256:a02d79d8d7cf37df24c9e843514aeaf92735ed7d2c09ae2f7c25ca3921157412",
+    "domain": "sha256:c497e7f7180f6bf0d8593fbfbbcaec261e4dd4fda58822ff4087e3f3fa8e0907",
+    "postgres": "sha256:8ed63b3f3e71c62f8e30cfe19ea2d24ea89072fe9fea9bc366974c479c3f85ab",
+    "jaeger": "sha256:fa7a6bbc1f419a5ae2c70d13f06656f6cab11da1c85038de4dabe18072c1d9b8"
+  }
+}

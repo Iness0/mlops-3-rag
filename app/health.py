@@ -1,3 +1,4 @@
+import argparse
 import json
 import os
 import sys
@@ -12,8 +13,22 @@ def read_json(url, headers=None):
         return json.load(response)
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--skip-llm', action='store_true', help='Check infrastructure without contacting a model')
+    args = parser.parse_args(argv)
     failed = False
+    from sqlalchemy import func, select
+    from sqlalchemy.exc import SQLAlchemyError
+    from app.database import connect
+    try:
+        with connect() as db:
+            if db.execute(select(func.to_regtype('vector'))).scalar_one() is None:
+                raise ValueError('vector extension is not installed')
+        print('postgres/pgvector: available')
+    except (SQLAlchemyError, ValueError) as exc:
+        print(f'postgres/pgvector: unavailable ({type(exc).__name__})')
+        failed = True
     for name, url in (
         ("agent", "http://127.0.0.1:8000/health/live"),
         ("domain", "http://domain:8001/health/live"),
@@ -25,6 +40,10 @@ def main():
         except (OSError, ValueError, HTTPError, URLError) as exc:
             print(f"{name}: unavailable ({type(exc).__name__})")
             failed = True
+
+    if args.skip_llm:
+        print('LLM: skipped by request')
+        return int(failed)
 
     key = os.getenv("OPENROUTER_API_KEY", "")
     config_path = Path(os.getenv("AGENT_CONFIG", "/app/config/baseline.toml"))

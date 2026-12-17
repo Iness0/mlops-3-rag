@@ -18,6 +18,7 @@ def main():
     chat.add_argument("conversation_id")
     chat.add_argument("text")
     chat.add_argument("--idempotency-key", default=None)
+    chat.add_argument("--service", choices=("upload", "auth", "search"), default=None)
     confirm = commands.add_parser("confirm")
     confirm.add_argument("proposal_id")
     remember = commands.add_parser("remember")
@@ -42,6 +43,8 @@ def main():
         method, path = "POST", f"/conversations/{args.conversation_id}/messages"
         headers["Idempotency-Key"] = args.idempotency_key or str(uuid.uuid4())
         body = {"content": args.text}
+        if args.service is not None:
+            body["service_id"] = args.service
     elif args.command == "confirm":
         method, path = "POST", f"/proposals/{args.proposal_id}/confirm"
     elif args.command == "remember":

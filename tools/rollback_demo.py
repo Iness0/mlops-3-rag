@@ -3,7 +3,9 @@ import os
 import uuid
 
 import httpx
-import psycopg
+from sqlalchemy import insert
+from app.database import connect
+from app.schema import messages as message_table
 
 from app.evaluation import create_database, db_name, drop_database, port, start_server, stop
 
@@ -32,10 +34,9 @@ def main():
                     response = client.post(base + "/conversations", headers=headers)
                     response.raise_for_status()
                     conversation_id = response.json()["id"]
-                    with psycopg.connect(host=env.get("PGHOST", "postgres"), dbname=database,
-                                         user=env.get("PGUSER", "nimbusdesk"), password=env.get("PGPASSWORD", "")) as db:
-                        db.execute("INSERT INTO messages (id, conversation_id, role, content) VALUES (%s, %s, %s, %s)",
-                                   (uuid.uuid4(), conversation_id, "user", "Synthetic rollback check"))
+                    with connect(database) as db:
+                        db.execute(insert(message_table).values(id=uuid.uuid4(),conversation_id=conversation_id,
+                            role="user",content="Synthetic rollback check"))
                 response = client.get(f"{base}/conversations/{conversation_id}/messages", headers=headers)
                 response.raise_for_status()
                 messages = response.json()

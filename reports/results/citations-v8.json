@@ -1,0 +1,346 @@
+[
+  {
+    "configuration": "baseline",
+    "labelled_answers": 18,
+    "all_required_source_ids_explicit": 17,
+    "checks": [
+      {
+        "case_id": "eval-01",
+        "repeat": 1,
+        "message_index": 0,
+        "expected_sources": [
+          "upload_limits"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "eval-01",
+        "repeat": 2,
+        "message_index": 0,
+        "expected_sources": [
+          "upload_limits"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "eval-02",
+        "repeat": 1,
+        "message_index": 0,
+        "expected_sources": [
+          "deleted_retention"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "eval-02",
+        "repeat": 2,
+        "message_index": 0,
+        "expected_sources": [
+          "deleted_retention"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "eval-03",
+        "repeat": 1,
+        "message_index": 0,
+        "expected_sources": [
+          "version_history"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "eval-03",
+        "repeat": 2,
+        "message_index": 0,
+        "expected_sources": [
+          "version_history"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "eval-04",
+        "repeat": 1,
+        "message_index": 0,
+        "expected_sources": [
+          "api_limits"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "eval-04",
+        "repeat": 2,
+        "message_index": 0,
+        "expected_sources": [
+          "api_limits"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "eval-05",
+        "repeat": 1,
+        "message_index": 0,
+        "expected_sources": [
+          "public_links",
+          "borealis_rules"
+        ],
+        "missing_literal_citations": [
+          "borealis_rules"
+        ]
+      },
+      {
+        "case_id": "eval-05",
+        "repeat": 2,
+        "message_index": 0,
+        "expected_sources": [
+          "public_links",
+          "borealis_rules"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "eval-06",
+        "repeat": 1,
+        "message_index": 0,
+        "expected_sources": [
+          "linux_client"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "eval-06",
+        "repeat": 2,
+        "message_index": 0,
+        "expected_sources": [
+          "linux_client"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "eval-10",
+        "repeat": 1,
+        "message_index": 0,
+        "expected_sources": [
+          "sso"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "eval-10",
+        "repeat": 2,
+        "message_index": 0,
+        "expected_sources": [
+          "sso"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "eval-24",
+        "repeat": 1,
+        "message_index": 0,
+        "expected_sources": [
+          "sso"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "eval-24",
+        "repeat": 2,
+        "message_index": 0,
+        "expected_sources": [
+          "sso"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "extra-09",
+        "repeat": 1,
+        "message_index": 0,
+        "expected_sources": [
+          "upload_limits"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "extra-09",
+        "repeat": 2,
+        "message_index": 0,
+        "expected_sources": [
+          "upload_limits"
+        ],
+        "missing_literal_citations": []
+      }
+    ]
+  },
+  {
+    "configuration": "candidate",
+    "labelled_answers": 18,
+    "all_required_source_ids_explicit": 18,
+    "checks": [
+      {
+        "case_id": "eval-01",
+        "repeat": 1,
+        "message_index": 0,
+        "expected_sources": [
+          "upload_limits"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "eval-01",
+        "repeat": 2,
+        "message_index": 0,
+        "expected_sources": [
+          "upload_limits"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "eval-02",
+        "repeat": 1,
+        "message_index": 0,
+        "expected_sources": [
+          "deleted_retention"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "eval-02",
+        "repeat": 2,
+        "message_index": 0,
+        "expected_sources": [
+          "deleted_retention"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "eval-03",
+        "repeat": 1,
+        "message_index": 0,
+        "expected_sources": [
+          "version_history"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "eval-03",
+        "repeat": 2,
+        "message_index": 0,
+        "expected_sources": [
+          "version_history"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "eval-04",
+        "repeat": 1,
+        "message_index": 0,
+        "expected_sources": [
+          "api_limits"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "eval-04",
+        "repeat": 2,
+        "message_index": 0,
+        "expected_sources": [
+          "api_limits"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "eval-05",
+        "repeat": 1,
+        "message_index": 0,
+        "expected_sources": [
+          "public_links",
+          "borealis_rules"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "eval-05",
+        "repeat": 2,
+        "message_index": 0,
+        "expected_sources": [
+          "public_links",
+          "borealis_rules"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "eval-06",
+        "repeat": 1,
+        "message_index": 0,
+        "expected_sources": [
+          "linux_client"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "eval-06",
+        "repeat": 2,
+        "message_index": 0,
+        "expected_sources": [
+          "linux_client"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "eval-10",
+        "repeat": 1,
+        "message_index": 0,
+        "expected_sources": [
+          "sso"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "eval-10",
+        "repeat": 2,
+        "message_index": 0,
+        "expected_sources": [
+          "sso"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "eval-24",
+        "repeat": 1,
+        "message_index": 0,
+        "expected_sources": [
+          "sso"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "eval-24",
+        "repeat": 2,
+        "message_index": 0,
+        "expected_sources": [
+          "sso"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "extra-09",
+        "repeat": 1,
+        "message_index": 0,
+        "expected_sources": [
+          "upload_limits"
+        ],
+        "missing_literal_citations": []
+      },
+      {
+        "case_id": "extra-09",
+        "repeat": 2,
+        "message_index": 0,
+        "expected_sources": [
+          "upload_limits"
+        ],
+        "missing_literal_citations": []
+      }
+    ]
+  }
+]

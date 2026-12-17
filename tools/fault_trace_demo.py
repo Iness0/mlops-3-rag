@@ -7,7 +7,9 @@ import time
 import uuid
 
 import httpx
-import psycopg
+from sqlalchemy import select
+from app.database import connect
+from app.schema import requests as request_table
 import uvicorn
 
 from app import agent
@@ -89,9 +91,8 @@ def main():
         if args.scenario == "cancel":
             request_id = next(item["data"]["request_id"] for item in events if item["type"] == "status")
             for _ in range(50):
-                with psycopg.connect(host=os.getenv("PGHOST", "postgres"), dbname=database,
-                                     user=os.getenv("PGUSER", "nimbusdesk"), password=os.getenv("PGPASSWORD", "")) as db:
-                    state = db.execute("SELECT state FROM requests WHERE id = %s", (request_id,)).fetchone()[0]
+                with connect(database) as db:
+                    state = db.execute(select(request_table.c.state).where(request_table.c.id == request_id)).scalar_one()
                 if state != "running":
                     break
                 time.sleep(.1)

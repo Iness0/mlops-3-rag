@@ -1,0 +1,23 @@
+python3 tools/validate_data.py
+OK: 27 documents; 22 current; 4 identities; 48 scenarios.
+Fixture consistency only; application correctness and LLM quality are not evaluated.
+docker compose --project-name mlops-hw-3-base run --rm --no-deps -v "/Users/iness0/IdeaProjects/HSE/mlops-3-rag/tests:/app/tests:ro" -v "/Users/iness0/IdeaProjects/HSE/mlops-3-rag/tools:/app/tools:ro" agent python -m pytest -q -m "not integration"
+........................................................................ [ 93%]
+.....                                                                    [100%]
+=============================== warnings summary ===============================
+tests/test_domain_http.py::test_authentication_access_and_idempotency
+  /app/.venv/lib/python3.12/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+77 passed, 16 deselected, 1 warning in 2.04s
+/Library/Developer/CommandLineTools/usr/bin/make integration
+docker compose --project-name mlops-hw-3-base run --rm --no-deps -v "/Users/iness0/IdeaProjects/HSE/mlops-3-rag/tests:/app/tests:ro" -v "/Users/iness0/IdeaProjects/HSE/mlops-3-rag/tools:/app/tools:ro" agent python -m pytest -q -m integration --run-integration
+................                                                         [100%]
+=============================== warnings summary ===============================
+tests/test_postgres_integration.py::TestPostgresIntegration::test_http_action_lifecycle_with_adversarial_model
+  /app/.venv/lib/python3.12/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+16 passed, 77 deselected, 1 warning in 4.60s
